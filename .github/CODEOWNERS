@@ -1,0 +1,71 @@
+# CODEOWNERS - who must review changes to each part of the repository.
+# GitHub requests a review from these owners automatically.
+#
+# LECTURER SETUP: replace @LECTURER with your GitHub username and each
+# @STUDENT-NN with the student's GitHub username. Owners must have write access
+# to the repository, otherwise GitHub marks the line as invalid.
+# Later lines take precedence over earlier ones.
+
+*                                   @LECTURER
+
+# Lecturer-provided infrastructure
+/smart_city_interfaces/             @LECTURER
+/smart_city_common/                 @LECTURER
+/smart_city_node_template/          @LECTURER
+/scenario_publishers/               @LECTURER
+/tools/                             @LECTURER
+/.github/                           @LECTURER
+/smart_city_bringup/launch/master.launch.py      @STUDENT-21 @LECTURER
+/smart_city_bringup/launch/dashboard.launch.py   @STUDENT-21 @LECTURER
+
+# Student packages and parameter files
+/weather_node/                     @STUDENT-01
+/smart_city_bringup/config/weather_station.yaml  @STUDENT-01
+/air_quality_node/                 @STUDENT-02
+/smart_city_bringup/config/air_quality.yaml  @STUDENT-02
+/noise_node/                       @STUDENT-03
+/smart_city_bringup/config/noise_monitor.yaml  @STUDENT-03
+/flood_node/                       @STUDENT-04
+/smart_city_bringup/config/flood_monitor.yaml  @STUDENT-04
+/traffic_node/                     @STUDENT-05
+/smart_city_bringup/config/traffic_monitor.yaml  @STUDENT-05
+/traffic_lights_node/              @STUDENT-06
+/smart_city_bringup/config/traffic_lights.yaml  @STUDENT-06
+/transport_node/                   @STUDENT-07
+/smart_city_bringup/config/transport_scheduler.yaml  @STUDENT-07
+/parking_node/                     @STUDENT-08
+/smart_city_bringup/config/parking_controller.yaml  @STUDENT-08
+/energy_node/                      @STUDENT-09
+/smart_city_bringup/config/energy_predictor.yaml  @STUDENT-09
+/power_grid_node/                  @STUDENT-10
+/smart_city_bringup/config/grid_manager.yaml  @STUDENT-10
+/water_node/                       @STUDENT-11
+/smart_city_bringup/config/water_distribution.yaml  @STUDENT-11
+/ev_charging_node/                 @STUDENT-12
+/smart_city_bringup/config/ev_charging.yaml  @STUDENT-12
+/occupancy_node/                   @STUDENT-13
+/smart_city_bringup/config/occupancy_manager.yaml  @STUDENT-13
+/lighting_node/                    @STUDENT-14
+/smart_city_bringup/config/lighting_controller.yaml  @STUDENT-14
+/hvac_node/                        @STUDENT-15
+/smart_city_bringup/config/hvac_controller.yaml  @STUDENT-15
+/security_node/                    @STUDENT-16
+/smart_city_bringup/config/security_monitor.yaml  @STUDENT-16
+/emergency_node/                   @STUDENT-17
+/smart_city_bringup/config/emergency_dispatcher.yaml  @STUDENT-17
+/fire_node/                        @STUDENT-18
+/smart_city_bringup/config/fire_detection.yaml  @STUDENT-18
+/hospital_node/                    @STUDENT-19
+/smart_city_bringup/config/hospital_monitor.yaml  @STUDENT-19
+/events_node/                      @STUDENT-20
+/smart_city_bringup/config/event_manager.yaml  @STUDENT-20
+/dashboard_node/                   @STUDENT-21
+/smart_city_bringup/config/city_dashboard.yaml  @STUDENT-21
+
+# Group launch files (any member of the group may approve)
+/smart_city_bringup/launch/environment.launch.py  @STUDENT-01 @STUDENT-02 @STUDENT-03 @STUDENT-04 @LECTURER
+/smart_city_bringup/launch/transport.launch.py  @STUDENT-05 @STUDENT-06 @STUDENT-07 @STUDENT-08 @LECTURER
+/smart_city_bringup/launch/utilities.launch.py  @STUDENT-09 @STUDENT-10 @STUDENT-11 @STUDENT-12 @LECTURER
+/smart_city_bringup/launch/buildings.launch.py  @STUDENT-13 @STUDENT-14 @STUDENT-15 @LECTURER
+/smart_city_bringup/launch/safety.launch.py  @STUDENT-16 @STUDENT-17 @STUDENT-18 @LECTURER
+/smart_city_bringup/launch/health.launch.py  @STUDENT-19 @STUDENT-20 @LECTURER

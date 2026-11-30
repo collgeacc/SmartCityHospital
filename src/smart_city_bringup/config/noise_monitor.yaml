@@ -1,0 +1,12 @@
+# Parameters for noise_monitor - Student 3: Noise Pollution Monitor
+# Package: noise_node   Group launch file: environment.launch.py
+# Publishes:  /environment/noise
+# Subscribes: /traffic/density, /events/current, /environment/air_quality
+#
+# Loaded automatically by the group and master launch files.
+# Owner: Student 3. TODO(student): add every threshold, rate and model
+# constant used by your node (Part A, Section A5).
+/**:
+  ros__parameters:
+    student_id: 3
+    publish_rate_hz: 1.0

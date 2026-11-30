@@ -1,0 +1,22 @@
+student,package,executable,group_launch,subsystem
+1,weather_node,weather_station,environment.launch.py,Weather Station
+2,air_quality_node,air_quality,environment.launch.py,Air Quality Monitor
+3,noise_node,noise_monitor,environment.launch.py,Noise Pollution Monitor
+4,flood_node,flood_monitor,environment.launch.py,Flood Monitoring System
+5,traffic_node,traffic_monitor,transport.launch.py,Traffic Density Monitor
+6,traffic_lights_node,traffic_lights,transport.launch.py,Traffic Light Controller
+7,transport_node,transport_scheduler,transport.launch.py,Public Transport Scheduler
+8,parking_node,parking_controller,transport.launch.py,Smart Parking System
+9,energy_node,energy_predictor,utilities.launch.py,Energy Demand Predictor
+10,power_grid_node,grid_manager,utilities.launch.py,Power Distribution Manager
+11,water_node,water_distribution,utilities.launch.py,Water Distribution System
+12,ev_charging_node,ev_charging,utilities.launch.py,EV Charging Network
+13,occupancy_node,occupancy_manager,buildings.launch.py,Building Occupancy Manager
+14,lighting_node,lighting_controller,buildings.launch.py,Smart Lighting Controller
+15,hvac_node,hvac_controller,buildings.launch.py,HVAC Controller
+16,security_node,security_monitor,safety.launch.py,Security Monitoring System
+17,emergency_node,emergency_dispatcher,safety.launch.py,Emergency Services Dispatcher
+18,fire_node,fire_detection,safety.launch.py,Fire Detection System
+19,hospital_node,hospital_monitor,health.launch.py,Hospital Resource Monitor
+20,events_node,event_manager,health.launch.py,Event Management System
+21,dashboard_node,city_dashboard,dashboard.launch.py,City Operations Dashboard

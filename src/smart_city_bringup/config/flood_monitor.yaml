@@ -1,0 +1,12 @@
+# Parameters for flood_monitor - Student 4: Flood Monitoring System
+# Package: flood_node   Group launch file: environment.launch.py
+# Publishes:  /environment/flood_risk
+# Subscribes: /weather/data, /water/usage, /energy/grid_status
+#
+# Loaded automatically by the group and master launch files.
+# Owner: Student 4. TODO(student): add every threshold, rate and model
+# constant used by your node (Part A, Section A5).
+/**:
+  ros__parameters:
+    student_id: 4
+    publish_rate_hz: 1.0

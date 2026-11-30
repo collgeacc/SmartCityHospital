@@ -1,0 +1,41 @@
+# Builds and tests every package on each push and pull request, on both
+# supported distributions. Student placeholder folders are skipped (COLCON_IGNORE).
+name: build-and-test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        distro: [lyrical, humble]
+    runs-on: ubuntu-latest
+    container: ros:${{ matrix.distro }}-ros-base
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src/smart_city
+
+      - name: Install dependencies
+        shell: bash
+        run: |
+          apt-get update
+          rosdep update --rosdistro ${{ matrix.distro }}
+          rosdep install --from-paths src --ignore-src -y --rosdistro ${{ matrix.distro }}
+
+      - name: Build
+        shell: bash
+        run: |
+          source /opt/ros/${{ matrix.distro }}/setup.bash
+          colcon build --event-handlers console_cohesion+
+
+      - name: Test
+        shell: bash
+        run: |
+          source /opt/ros/${{ matrix.distro }}/setup.bash
+          colcon test --event-handlers console_cohesion+
+          colcon test-result --verbose

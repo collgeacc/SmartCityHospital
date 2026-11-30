@@ -1,0 +1,9 @@
+# RegisterNode.srv
+# Used by: Server: Student 21 (/system/register). Client: every other node.
+string node_name
+uint8 student_id
+string[] published_topics
+string[] subscribed_topics
+---
+bool accepted
+string message

@@ -1,0 +1,8 @@
+# Parameters for emergency_dispatcher. The bringup launch files load
+# smart_city_bringup/config/<executable>.yaml instead; this copy is used by
+# launch/emergency_dispatcher.launch.py when running the node on its own.
+/**:
+  ros__parameters:
+    student_id: 17
+    publish_rate_hz: 1.0
+    hot_threshold_c: 30.0

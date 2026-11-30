@@ -1,0 +1,12 @@
+# Parameters for weather_station - Student 1: Weather Station
+# Package: weather_node   Group launch file: environment.launch.py
+# Publishes:  /weather/data
+# Subscribes: /environment/air_quality, /energy/demand, /events/current
+#
+# Loaded automatically by the group and master launch files.
+# Owner: Student 1. TODO(student): add every threshold, rate and model
+# constant used by your node (Part A, Section A5).
+/**:
+  ros__parameters:
+    student_id: 1
+    publish_rate_hz: 1.0

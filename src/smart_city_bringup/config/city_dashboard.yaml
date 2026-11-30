@@ -1,0 +1,12 @@
+# Parameters for city_dashboard - Student 21: City Operations Dashboard
+# Package: dashboard_node   Group launch file: dashboard.launch.py
+# Publishes:  /city/health_index, /city/warnings, /system/alive
+# Subscribes: All 20 subsystem topics (see Part A, Section A9), /system/heartbeat
+#
+# Loaded automatically by the group and master launch files.
+# Owner: Student 21. TODO(student): add every threshold, rate and model
+# constant used by your node (Part A, Section A5).
+/**:
+  ros__parameters:
+    student_id: 21
+    publish_rate_hz: 1.0

@@ -1,0 +1,12 @@
+# Parameters for hvac_controller - Student 15: HVAC Controller
+# Package: hvac_node   Group launch file: buildings.launch.py
+# Publishes:  /buildings/hvac_status
+# Subscribes: /buildings/occupancy, /weather/data, /energy/grid_status, /fire/status
+#
+# Loaded automatically by the group and master launch files.
+# Owner: Student 15. TODO(student): add every threshold, rate and model
+# constant used by your node (Part A, Section A5).
+/**:
+  ros__parameters:
+    student_id: 15
+    publish_rate_hz: 1.0

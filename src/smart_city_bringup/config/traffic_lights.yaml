@@ -1,0 +1,12 @@
+# Parameters for traffic_lights - Student 6: Traffic Light Controller
+# Package: traffic_lights_node   Group launch file: transport.launch.py
+# Publishes:  /traffic/lights
+# Subscribes: /traffic/density, /emergency/alerts, /events/current
+#
+# Loaded automatically by the group and master launch files.
+# Owner: Student 6. TODO(student): add every threshold, rate and model
+# constant used by your node (Part A, Section A5).
+/**:
+  ros__parameters:
+    student_id: 6
+    publish_rate_hz: 1.0

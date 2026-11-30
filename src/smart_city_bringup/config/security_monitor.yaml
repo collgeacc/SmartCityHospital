@@ -1,0 +1,12 @@
+# Parameters for security_monitor - Student 16: Security Monitoring System
+# Package: security_node   Group launch file: safety.launch.py
+# Publishes:  /security/status
+# Subscribes: /buildings/occupancy, /events/current, /emergency/alerts
+#
+# Loaded automatically by the group and master launch files.
+# Owner: Student 16. TODO(student): add every threshold, rate and model
+# constant used by your node (Part A, Section A5).
+/**:
+  ros__parameters:
+    student_id: 16
+    publish_rate_hz: 1.0

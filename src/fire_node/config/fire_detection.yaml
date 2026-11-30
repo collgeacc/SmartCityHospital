@@ -1,0 +1,8 @@
+# Parameters for fire_detection. The bringup launch files load
+# smart_city_bringup/config/<executable>.yaml instead; this copy is used by
+# launch/fire_detection.launch.py when running the node on its own.
+/**:
+  ros__parameters:
+    student_id: 18
+    publish_rate_hz: 1.0
+    hot_threshold_c: 30.0
