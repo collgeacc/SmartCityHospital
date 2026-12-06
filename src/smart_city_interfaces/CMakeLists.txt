@@ -36,6 +36,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "srv/GetStatus.srv"
   "srv/RegisterNode.srv"
   "srv/SetStrategy.srv"
+  "srv/RequestAdmission.srv"
   DEPENDENCIES builtin_interfaces
 )
 

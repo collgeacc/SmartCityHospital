@@ -46,6 +46,7 @@ inline constexpr char ALIVE[] = "/system/alive";                         // Stud
 namespace services
 {
 inline constexpr char REGISTER[] = "/system/register";                   // server: Student 21
+inline constexpr char REQUEST_ADMISSION[] = "/health/request_admission"; 
 }  // namespace services
 
 /// Default queue depth (reliable, keep-last) used across the platform.

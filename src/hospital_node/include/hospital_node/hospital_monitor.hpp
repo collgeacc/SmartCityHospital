@@ -23,15 +23,25 @@
 #include <vector>
 
 #include "rclcpp/rclcpp.hpp"
+
+// ros docs Interface specifications field types show unsigned varients, but those .hpp files aren't available?
 #include "std_msgs/msg/float64.hpp"
+#include "std_msgs/msg/int64.hpp"
+#include "std_msgs/msg/string.hpp"
 
 #include "smart_city_common/smart_city_component.hpp"
 #include "smart_city_common/system_node.hpp"
 #include "smart_city_common/system_services.hpp"
 #include "smart_city_interfaces/msg/weather.hpp"
-#include "smart_city_interfaces/srv/get_status.hpp"
 
-#include "hospital_node/example_source.hpp"
+#include "smart_city_interfaces/srv/get_status.hpp"
+#include "smart_city_interfaces/srv/request_admission.hpp"
+
+#include "smart_city_interfaces/msg/emergency_alert.hpp"
+#include "smart_city_interfaces/msg/traffic_density.hpp"
+#include "smart_city_interfaces/msg/event_info.hpp"
+
+#include "hospital_node/hospital_source.hpp"
 
 namespace hospital_node
 {
@@ -54,16 +64,37 @@ public:
   void publishHealth() override;
 
 private:
+  // remove later
   using Weather = smart_city_interfaces::msg::Weather;
+
+  //pubs
+  // using HospitalStatus = smart_city_interfaces::msg::HospitalStatus;
+
+  // subs
+  using EmergencyAlert = smart_city_interfaces::msg::EmergencyAlert;
+  using TrafficDensity = smart_city_interfaces::msg::TrafficDensity;
+  using EventInfo = smart_city_interfaces::msg::EventInfo;
+
+  // services
   using GetStatus = smart_city_interfaces::srv::GetStatus;
+  using RequestAdmission = smart_city_interfaces::srv::RequestAdmission;
 
   // Callbacks
   void onWeather(const Weather::ConstSharedPtr msg);
   void onGetStatus(
-    const std::shared_ptr<GetStatus::Request> request,
+    const std::shared_ptr<GetStatus::Request>,
     std::shared_ptr<GetStatus::Response> response);
   rcl_interfaces::msg::SetParametersResult onParameters(
     const std::vector<rclcpp::Parameter> & parameters);
+
+  // added
+  void onRequestAdmission(
+    const std::shared_ptr<RequestAdmission::Request>,
+    std::shared_ptr<RequestAdmission::Response> response);
+
+  void onEmergencyAlert(const EmergencyAlert::ConstSharedPtr msg);
+  void onTrafficDensity(const TrafficDensity::ConstSharedPtr msg);
+  void onEventInfo(const EventInfo::ConstSharedPtr msg);
 
   bool weatherIsFresh() const;
 
@@ -73,7 +104,7 @@ private:
   double hot_threshold_c_{30.0};
 
   // Domain objects - held polymorphically through the abstract base class
-  std::vector<std::unique_ptr<ExampleSource>> sources_;
+  std::vector<std::unique_ptr<Patient>> sources_;
   double latest_value_{0.0};
 
   // Latest data received from other nodes
@@ -82,10 +113,25 @@ private:
   rclcpp::Time start_time_{0, 0, RCL_ROS_TIME};
   rclcpp::Time last_update_{0, 0, RCL_ROS_TIME};
 
+  std::optional<EmergencyAlert> latest_emergency_alert_;
+  rclcpp::Time emergency_alert_received_{0, 0, RCL_ROS_TIME};
+  std::optional<TrafficDensity> latest_traffic_dencity_;
+  rclcpp::Time traffic_dencity_received_{0, 0, RCL_ROS_TIME};
+  std::optional<EventInfo> latest_event_;
+  rclcpp::Time event_received_{0, 0, RCL_ROS_TIME};
+
   // ROS 2 interfaces
   rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr example_pub_;
+  rclcpp::Publisher<std_msgs::msg::String>::SharedPtr hospital_status_pub_;
+
   rclcpp::Subscription<Weather>::SharedPtr weather_sub_;
   rclcpp::Service<GetStatus>::SharedPtr status_srv_;
+  rclcpp::Service<RequestAdmission>::SharedPtr admission_srv_;
+
+  rclcpp::Subscription<EmergencyAlert>::SharedPtr emergency_alert_sub_;
+  rclcpp::Subscription<TrafficDensity>::SharedPtr traffic_density_sub_;
+  rclcpp::Subscription<EventInfo>::SharedPtr event_info_sub_;
+
   rclcpp::TimerBase::SharedPtr update_timer_;
   rclcpp::TimerBase::SharedPtr heartbeat_timer_;
   rclcpp::node_interfaces::OnSetParametersCallbackHandle::SharedPtr param_cb_handle_;

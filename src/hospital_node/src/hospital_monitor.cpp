@@ -20,7 +20,8 @@ namespace hospital_node
 // TODO(student): replace with your own topic and service names from Part A, Section A9.
 // Prefer the constants in smart_city_common/topics.hpp for platform topics.
 static constexpr char kExampleTopic[] = "/template/example";
-static constexpr char kStatusService[] = "/template/get_status";
+static constexpr char kStatusService[] = "/hospital/get_status";
+static constexpr char kAdmissionService[] = "/hospital/request_admission";
 
 TemplateNode::TemplateNode(const rclcpp::NodeOptions & options)
 : rclcpp::Node("hospital_monitor", options)
@@ -50,23 +51,45 @@ void TemplateNode::initialize()
 
   // 2. Domain objects, held through base-class pointers (polymorphism).
   //    TODO(student): create the objects of your own class hierarchy here.
-  sources_.push_back(std::make_unique<ConstantSource>(20.0));
-  sources_.push_back(std::make_unique<SineSource>(5.0, 60.0));
+
+  // // Prev
+  // sources_.push_back(std::make_unique<ConstantSource>(20.0));
+  // sources_.push_back(std::make_unique<SineSource>(5.0, 60.0));
+
+  // where that factory is ment to be
+  sources_.push_back(PatientFactory::createPatient("general"));
+  sources_.push_back(PatientFactory::createPatient("cardiac"));
+  sources_.push_back(PatientFactory::createPatient("emergency"));
 
   // 3. Publisher.
   //    TODO(student): publish your own message type from smart_city_interfaces.
-  example_pub_ = create_publisher<std_msgs::msg::Float64>(
-    kExampleTopic, smart_city::DEFAULT_QOS_DEPTH);
+  // example_pub_ = create_publisher<std_msgs::msg::Float64>(
+  //   kExampleTopic, smart_city::DEFAULT_QOS_DEPTH);
+  hospital_status_pub_ = create_publisher<std_msgs::msg::String>(
+    smart_city::topics::HOSPITAL_STATUS, smart_city::DEFAULT_QOS_DEPTH);
 
   // 4. Subscriptions (Observer). You need at least three - see Section 4 of your spec.
   //    TODO(student): add your own subscriptions; keep each callback short.
+  // remove later
   weather_sub_ = create_subscription<Weather>(
     smart_city::topics::WEATHER, smart_city::DEFAULT_QOS_DEPTH,
     std::bind(&TemplateNode::onWeather, this, _1));
 
+  emergency_alert_sub_ = create_subscription<EmergencyAlert>(
+    smart_city::topics::EMERGENCY_ALERTS, smart_city::DEFAULT_QOS_DEPTH,
+    std::bind(&TemplateNode::onEmergencyAlert, this, _1));
+  traffic_density_sub_ = create_subscription<TrafficDensity>(
+    smart_city::topics::TRAFFIC_DENSITY, smart_city::DEFAULT_QOS_DEPTH,
+    std::bind(&TemplateNode::onTrafficDensity, this, _1));
+  event_info_sub_ = create_subscription<EventInfo>(
+    smart_city::topics::EVENTS, smart_city::DEFAULT_QOS_DEPTH,
+    std::bind(&TemplateNode::onEventInfo, this, _1));
+
   // 5. Service server.
   status_srv_ = create_service<GetStatus>(
     kStatusService, std::bind(&TemplateNode::onGetStatus, this, _1, _2));
+  admission_srv_ = create_service<RequestAdmission>(
+    kAdmissionService, std::bind(&TemplateNode::onRequestAdmission, this, _1, _2));
 
   // 6. Timers. Never block inside a callback.
   start_time_ = now();
@@ -83,13 +106,13 @@ void TemplateNode::initialize()
 
 void TemplateNode::update()
 {
-  const double t = (now() - start_time_).seconds();
+  // const double t = (now() - start_time_).seconds();
 
   // Polymorphic calls through the abstract base class - no type switches.
   double value = 0.0;
-  for (const auto & source : sources_) {
-    value += source->sample(t);
-  }
+  // for (const auto & source : sources_) {
+  //   value += source->sample(t);
+  // }
 
   // Example of a subscription changing the node's behaviour, with stale-data handling.
   if (weatherIsFresh() && latest_weather_->temperature >= hot_threshold_c_) {
@@ -106,10 +129,23 @@ void TemplateNode::update()
 
 void TemplateNode::publishData()
 {
-  std_msgs::msg::Float64 msg;
-  msg.data = latest_value_;
+  // std_msgs::msg::Float64 msg;
+  // msg.data = latest_value_;
   // For smart_city_interfaces messages, always fill the stamp:  msg.stamp = now();
-  example_pub_->publish(msg);
+  // example_pub_->publish(msg);
+
+  std::ostringstream text;
+  text << "beds_total=" << 100
+       << ", beds_available=" << 50
+       << ", icu_available=" << 25
+       << ", ambulances_available=" << 45
+       << "capacity_state=" << "BUSY"
+       << "diversion_active=" << "true";
+
+  std_msgs::msg::String msg;
+  msg.data = text.str();
+  // beds_total.stamp = now();
+  hospital_status_pub_->publish(msg);
 }
 
 // ---------------------------------------------------------------------------
@@ -124,6 +160,7 @@ void TemplateNode::registerNode()
   // TODO(student): list your real topics so the dashboard can check the wiring.
   description.published_topics = {kExampleTopic};
   description.subscribed_topics = {smart_city::topics::WEATHER};
+  description.subscribed_topics = {smart_city::topics::EMERGENCY_ALERTS};
 
   system_ = std::make_unique<smart_city::SystemServices>(this, std::move(description));
   system_->startRegistration();   // non-blocking; retries until the dashboard answers
@@ -161,6 +198,38 @@ void TemplateNode::onGetStatus(
   response->healthy = weatherIsFresh();
   response->status_text = text.str();
   response->last_update = last_update_;
+}
+
+// added
+void TemplateNode::onRequestAdmission(
+  const std::shared_ptr<RequestAdmission::Request> /*request*/,
+  std::shared_ptr<RequestAdmission::Response> response)
+{
+  std::ostringstream text;
+  text << "value=" << latest_value_ << ", sources=" << sources_.size()
+       << ", weather=" << (weatherIsFresh() ? "fresh" : "stale/none")
+       << ", registered=" << (system_ && system_->isRegistered() ? "yes" : "no");
+
+  response->accepted = true;
+  response->ward = "general";
+}
+
+void TemplateNode::onEmergencyAlert(const EmergencyAlert::ConstSharedPtr msg)
+{
+  latest_emergency_alert_ = *msg;
+  emergency_alert_received_ = now();
+}
+
+void TemplateNode::onTrafficDensity(const TrafficDensity::ConstSharedPtr msg)
+{
+  latest_traffic_dencity_ = *msg;
+  traffic_dencity_received_ = now();
+}
+
+void TemplateNode::onEventInfo(const EventInfo::ConstSharedPtr msg)
+{
+  latest_event_ = *msg;
+  event_received_ = now();
 }
 
 rcl_interfaces::msg::SetParametersResult TemplateNode::onParameters(

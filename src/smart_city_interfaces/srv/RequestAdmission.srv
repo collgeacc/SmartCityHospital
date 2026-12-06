@@ -1,0 +1,6 @@
+# RequestAdmission.srv
+# Used by: Server: Hospitcal Node 21 (/health/request_admission); Client: every other node
+uint8 patient_type
+---
+bool accepted
+string ward

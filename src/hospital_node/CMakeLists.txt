@@ -18,7 +18,7 @@ find_package(smart_city_common REQUIRED)
 # Domain classes (no ROS dependency) - unit-testable on their own.
 # TODO(student): add your own domain source files here.
 add_library(${PROJECT_NAME}_domain STATIC
-  src/example_source.cpp
+  src/hospital_source.cpp
 )
 set_target_properties(${PROJECT_NAME}_domain PROPERTIES POSITION_INDEPENDENT_CODE ON)
 target_include_directories(${PROJECT_NAME}_domain PUBLIC
@@ -43,8 +43,8 @@ install(DIRECTORY launch config DESTINATION share/${PROJECT_NAME})
 
 if(BUILD_TESTING)
   find_package(ament_cmake_gtest REQUIRED)
-  ament_add_gtest(test_example_source test/test_example_source.cpp)
-  target_link_libraries(test_example_source ${PROJECT_NAME}_domain)
+  ament_add_gtest(test_hospital_source test/test_hospital_source.cpp)
+  target_link_libraries(test_hospital_source ${PROJECT_NAME}_domain)
 endif()
 
 ament_package()
