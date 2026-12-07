@@ -15,25 +15,21 @@
 namespace hospital_node
 {
 
+class Hospital
+{
+private:
+  int ambulances;
+public:
+  void setAmbulances(int);
+  int getAmbulances();
+};
+
+
 enum Ward{
   GENARAL,
   FIRE,
   MEDICAL
 };
-
-// enum State{
-//   NORMAL,
-//   BUSY,
-//   CRITICAL
-// };
-
-// int beds_total = 100;
-// int beds_available = 90;
-// int icu_available = 30;
-// int ambulances_available = 10;
-// State capacity_state = NORMAL;
-// bool diversion_active = false;
-
 
 /// Abstract base class
 class Patient
@@ -62,16 +58,6 @@ class GeneralPatient : public Patient {
   Ward requiredWard() const override;
   int expectedStayMinutes() const override;
   int priority() const override;
-};
-
-class PatientFactory{
-  public:
-    static std::unique_ptr<hospital_node::Patient> createPatient(const std::string& type) {
-      if(type == "general") return std::make_unique<hospital_node::GeneralPatient>();
-      if(type == "cardiac") return std::make_unique<hospital_node::GeneralPatient>();
-      if(type == "emergency") return std::make_unique<hospital_node::GeneralPatient>();
-      return nullptr;
-    }
 };
 
 }  // namespace hospital_node

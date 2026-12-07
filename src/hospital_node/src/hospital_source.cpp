@@ -3,8 +3,19 @@
 
 #include <memory>
 
+// #include "smart_city_interfaces/msg/emergency_alert.hpp"
+
 namespace hospital_node
 {
+
+void Hospital::setAmbulances(int amount){
+  ambulances = amount;
+}
+int Hospital::getAmbulances(){
+  return ambulances;
+}
+
+  // using EmergencyAlert = smart_city_interfaces::msg::EmergencyAlert;
 
 Ward EmergencyPatient::requiredWard() const
 {
@@ -50,5 +61,4 @@ int GeneralPatient::priority() const
 {
   return 3;
 }
-
 }  // namespace hospital_node

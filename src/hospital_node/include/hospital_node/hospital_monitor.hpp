@@ -97,6 +97,9 @@ private:
   void onEventInfo(const EventInfo::ConstSharedPtr msg);
 
   bool weatherIsFresh() const;
+  bool emergencyAlertIsFresh() const;
+  bool trafficeDensityIsFresh() const;
+  bool eventInfoIsFresh() const;
 
   // Parameters (loaded from smart_city_bringup/config/<executable>.yaml)
   int student_id_{0};
@@ -117,8 +120,8 @@ private:
   rclcpp::Time emergency_alert_received_{0, 0, RCL_ROS_TIME};
   std::optional<TrafficDensity> latest_traffic_dencity_;
   rclcpp::Time traffic_dencity_received_{0, 0, RCL_ROS_TIME};
-  std::optional<EventInfo> latest_event_;
-  rclcpp::Time event_received_{0, 0, RCL_ROS_TIME};
+  std::optional<EventInfo> latest_event_info_;
+  rclcpp::Time event_info_received_{0, 0, RCL_ROS_TIME};
 
   // ROS 2 interfaces
   rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr example_pub_;
@@ -138,6 +141,7 @@ private:
 
   // Registration and heartbeat helper (composition)
   std::unique_ptr<smart_city::SystemServices> system_;
+
 };
 
 }  // namespace hospital_node

@@ -17,6 +17,17 @@ using std::placeholders::_2;
 namespace hospital_node
 {
 
+class PatientFactory{
+  public:
+    using EmergencyAlert = smart_city_interfaces::msg::EmergencyAlert;  // to get 'EmergencyAlert' into scope
+    static std::unique_ptr<Patient> create(std::optional<EmergencyAlert>& a) {
+      if(a->incident_type == "FIRE") return std::make_unique<EmergencyPatient>();
+      if(a->incident_type == "MEDICAL") return std::make_unique<CardiacPatient>();
+      if(a->incident_type == "POLICE") return std::make_unique<GeneralPatient>();
+      return nullptr;
+    }
+};
+
 // TODO(student): replace with your own topic and service names from Part A, Section A9.
 // Prefer the constants in smart_city_common/topics.hpp for platform topics.
 static constexpr char kExampleTopic[] = "/template/example";
@@ -57,9 +68,9 @@ void TemplateNode::initialize()
   // sources_.push_back(std::make_unique<SineSource>(5.0, 60.0));
 
   // where that factory is ment to be
-  sources_.push_back(PatientFactory::createPatient("general"));
-  sources_.push_back(PatientFactory::createPatient("cardiac"));
-  sources_.push_back(PatientFactory::createPatient("emergency"));
+  // sources_.push_back(PatientFactory::create("general"));
+  // sources_.push_back(PatientFactory::create("cardiac"));
+  // sources_.push_back(PatientFactory::create("emergency"));
 
   // 3. Publisher.
   //    TODO(student): publish your own message type from smart_city_interfaces.
@@ -114,6 +125,32 @@ void TemplateNode::update()
   //   value += source->sample(t);
   // }
 
+  // emergnecy alerts sub
+  if(emergencyAlertIsFresh()){
+    // EmergencyAlert alert = std::reinterpret_cast<EmergencyAlert>(latest_emergency_alert_);
+    // Patient Factory
+    sources_.push_back(PatientFactory::create(latest_emergency_alert_));
+
+    RCLCPP_INFO_THROTTLE(
+      get_logger(), *get_clock(), 5000, "Emergency Event of type %s : Patient created",
+      latest_emergency_alert_->incident_type.c_str());
+  }
+
+  // traffic density sub
+  if(trafficeDensityIsFresh()){
+    // Reduce Ambulances
+    // int currentHospitals = hospital_node::Hospital.getAmbulances();
+    // Hospital.setAmbulances(currentHospitals++);
+    RCLCPP_INFO_THROTTLE(
+      get_logger(), *get_clock(), 5000, "Traffic Increased: available ambulances reduced");
+  }
+
+  // event info sub
+  if(eventInfoIsFresh()){
+    RCLCPP_INFO_THROTTLE(
+      get_logger(), *get_clock(), 5000, "Event received: beds reserved");
+  }
+
   // Example of a subscription changing the node's behaviour, with stale-data handling.
   if (weatherIsFresh() && latest_weather_->temperature >= hot_threshold_c_) {
     value += 10.0;
@@ -139,8 +176,8 @@ void TemplateNode::publishData()
        << ", beds_available=" << 50
        << ", icu_available=" << 25
        << ", ambulances_available=" << 45
-       << "capacity_state=" << "BUSY"
-       << "diversion_active=" << "true";
+       << ", capacity_state=" << "BUSY"
+       << ", diversion_active=" << "true";
 
   std_msgs::msg::String msg;
   msg.data = text.str();
@@ -205,6 +242,8 @@ void TemplateNode::onRequestAdmission(
   const std::shared_ptr<RequestAdmission::Request> /*request*/,
   std::shared_ptr<RequestAdmission::Response> response)
 {
+  // sources_.push_back(PatientFactory::create("general"));
+
   std::ostringstream text;
   text << "value=" << latest_value_ << ", sources=" << sources_.size()
        << ", weather=" << (weatherIsFresh() ? "fresh" : "stale/none")
@@ -228,8 +267,8 @@ void TemplateNode::onTrafficDensity(const TrafficDensity::ConstSharedPtr msg)
 
 void TemplateNode::onEventInfo(const EventInfo::ConstSharedPtr msg)
 {
-  latest_event_ = *msg;
-  event_received_ = now();
+  latest_event_info_ = *msg;
+  event_info_received_ = now();
 }
 
 rcl_interfaces::msg::SetParametersResult TemplateNode::onParameters(
@@ -253,6 +292,25 @@ bool TemplateNode::weatherIsFresh() const
 {
   return latest_weather_.has_value() &&
          (now() - weather_received_).seconds() <= smart_city::STALE_AFTER_S;
+}
+
+// added
+bool TemplateNode::emergencyAlertIsFresh() const
+{
+  return latest_emergency_alert_.has_value() &&
+         (now() - emergency_alert_received_).seconds() <= smart_city::STALE_AFTER_S;
+}
+
+bool TemplateNode::trafficeDensityIsFresh() const
+{
+  return latest_traffic_dencity_.has_value() &&
+         (now() - traffic_dencity_received_).seconds() <= smart_city::STALE_AFTER_S;
+}
+
+bool TemplateNode::eventInfoIsFresh() const
+{
+  return latest_event_info_.has_value() &&
+         (now() - event_info_received_).seconds() <= smart_city::STALE_AFTER_S;
 }
 
 }  // namespace hospital_node
