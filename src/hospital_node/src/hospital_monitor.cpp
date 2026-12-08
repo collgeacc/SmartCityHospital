@@ -71,6 +71,7 @@ void TemplateNode::initialize()
   // sources_.push_back(PatientFactory::create("general"));
   // sources_.push_back(PatientFactory::create("cardiac"));
   // sources_.push_back(PatientFactory::create("emergency"));
+  hospital = Hospital();
 
   // 3. Publisher.
   //    TODO(student): publish your own message type from smart_city_interfaces.
@@ -125,30 +126,68 @@ void TemplateNode::update()
   //   value += source->sample(t);
   // }
 
+  // hospital capacity
+  capacity_occupied_percentage = 1 - ((double)hospital.getBedsAvailable() / (double)hospital.getBedsTotal()); // cast to doubles to stop dividing to 0!
+  // capacity_occupied_percentage = 9 * 0.1;
+  if(capacity_occupied_percentage < 0.75) latest_capacity_state_ = "NORMAL";
+  if(capacity_occupied_percentage >= 0.75 && capacity_occupied_percentage <= 0.9) latest_capacity_state_ = "BUSY";
+  if(capacity_occupied_percentage > 0.9){
+    latest_capacity_state_ = "CRITICAL";
+    if(!hospital.getDiversion()){
+      hospital.setDiversion(true);
+    }
+  }
+
+  if(latest_capacity_state_ != hospital.getCapacityState()){
+    hospital.setCapacityState(latest_capacity_state_);
+    RCLCPP_INFO_THROTTLE(
+      get_logger(), *get_clock(), 1000, "Hospital capacity reached %s", hospital.getCapacityState().c_str());
+  }
+
+
   // emergnecy alerts sub
-  if(emergencyAlertIsFresh()){
-    // EmergencyAlert alert = std::reinterpret_cast<EmergencyAlert>(latest_emergency_alert_);
-    // Patient Factory
-    sources_.push_back(PatientFactory::create(latest_emergency_alert_));
+  if(emergencyAlertIsFresh() && latest_emergency_alert_->alert_id != latest_alert_id_){
+    latest_alert_id_ = latest_emergency_alert_->alert_id;
+
+    // more patients in line with priority
+    for(int i = 0; i < latest_emergency_alert_->priority * 10; i++){
+      // patient Factory
+      sources_.push_back(PatientFactory::create(latest_emergency_alert_));
+      hospital.setBedsAvailable(hospital.getBedsAvailable() - 1);
+    }
 
     RCLCPP_INFO_THROTTLE(
-      get_logger(), *get_clock(), 5000, "Emergency Event of type %s : Patient created",
-      latest_emergency_alert_->incident_type.c_str());
+      get_logger(), *get_clock(), 5000, "Emergency Event of type %s : %i Patient(s) created",
+      latest_emergency_alert_->incident_type.c_str(), latest_emergency_alert_->priority);
   }
 
   // traffic density sub
-  if(trafficeDensityIsFresh()){
+  if(trafficeDensityIsFresh() && latest_traffic_dencity_->congestion_level != latest_traffic_level_){
     // Reduce Ambulances
-    // int currentHospitals = hospital_node::Hospital.getAmbulances();
-    // Hospital.setAmbulances(currentHospitals++);
+    latest_traffic_level_ = latest_traffic_dencity_->congestion_level;
+    int avaiableAmbulances = 0;
+
+    if(latest_traffic_dencity_->congestion_level == "LEVEL_LOW") avaiableAmbulances = 20;
+    else if(latest_traffic_dencity_->congestion_level == "LEVEL_MODERATE") avaiableAmbulances = 15;
+    else if(latest_traffic_dencity_->congestion_level == "LEVEL_HIGH") avaiableAmbulances = 10;
+    else if(latest_traffic_dencity_->congestion_level == "LEVEL_SEVERE") avaiableAmbulances = 5;
+    else {
+      RCLCPP_INFO_THROTTLE(
+      get_logger(), *get_clock(), 1000, "Invalid congestion level some how?");
+    }
+
+    hospital.setAmbulancesAvailable(avaiableAmbulances);
     RCLCPP_INFO_THROTTLE(
-      get_logger(), *get_clock(), 5000, "Traffic Increased: available ambulances reduced");
+      get_logger(), *get_clock(), 1000, "Traffic Increased: available ambulances set to %i, with traffic level at %s", hospital.getAmbulancesAvailable(), latest_traffic_dencity_->congestion_level.c_str());
   }
 
   // event info sub
-  if(eventInfoIsFresh()){
+  if(eventInfoIsFresh() && latest_event_info_->attendance >= event_attendance_threshold_ && latest_event_info_->event_name != latest_event_name_){
+    latest_event_name_ = latest_event_info_->event_name;
+    hospital.setBedsAvailable(hospital.getBedsAvailable() - 100);
+
     RCLCPP_INFO_THROTTLE(
-      get_logger(), *get_clock(), 5000, "Event received: beds reserved");
+      get_logger(), *get_clock(), 5000, "Major %s Event of %i attendies: 100 beds reserved ", latest_event_info_->event_name.c_str(),  latest_event_info_->attendance);
   }
 
   // Example of a subscription changing the node's behaviour, with stale-data handling.
@@ -172,12 +211,13 @@ void TemplateNode::publishData()
   // example_pub_->publish(msg);
 
   std::ostringstream text;
-  text << "beds_total=" << 100
-       << ", beds_available=" << 50
-       << ", icu_available=" << 25
-       << ", ambulances_available=" << 45
-       << ", capacity_state=" << "BUSY"
-       << ", diversion_active=" << "true";
+  text << "beds_total=" << hospital.getBedsTotal()
+       << ", beds_available=" << hospital.getBedsAvailable()
+       << ", icu_available=" << hospital.getIcuAvailable()
+       << ", ambulances_available=" << hospital.getAmbulancesAvailable()
+       << ", capacity_state=" << hospital.getCapacityState()
+       << ", diversion_active=" << hospital.getDiversion();
+      //  << ", oc_per=" << capacity_occupied_percentage;
 
   std_msgs::msg::String msg;
   msg.data = text.str();

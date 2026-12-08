@@ -22,6 +22,7 @@
 #include <optional>
 #include <vector>
 
+#include "hospital_source.hpp"
 #include "rclcpp/rclcpp.hpp"
 
 // ros docs Interface specifications field types show unsigned varients, but those .hpp files aren't available?
@@ -67,8 +68,8 @@ private:
   // remove later
   using Weather = smart_city_interfaces::msg::Weather;
 
-  //pubs
-  // using HospitalStatus = smart_city_interfaces::msg::HospitalStatus;
+  //hospital
+  using Hospital = hospital_node::Hospital;
 
   // subs
   using EmergencyAlert = smart_city_interfaces::msg::EmergencyAlert;
@@ -109,6 +110,15 @@ private:
   // Domain objects - held polymorphically through the abstract base class
   std::vector<std::unique_ptr<Patient>> sources_;
   double latest_value_{0.0};
+  // added
+  Hospital hospital;
+  std::string latest_traffic_level_;
+  std::string latest_alert_id_;
+  std::string latest_capacity_state_;
+  double capacity_occupied_percentage;
+  double event_attendance_threshold_{10000};
+  std::string latest_event_name_;
+
 
   // Latest data received from other nodes
   std::optional<Weather> latest_weather_;

@@ -18,10 +18,27 @@ namespace hospital_node
 class Hospital
 {
 private:
-  int ambulances;
+  int beds_total;
+  int beds_available;
+  int icu_available;
+  int ambulances_available;
+  std::string capacity_state;
+  bool diversion_active;
 public:
-  void setAmbulances(int);
-  int getAmbulances();
+  Hospital();
+
+  void setBedsTotal(int);
+  int  getBedsTotal();
+  void setBedsAvailable(int);
+  int  getBedsAvailable();
+  void setIcuAvailable(int);
+  int  getIcuAvailable();
+  void setAmbulancesAvailable(int);
+  int getAmbulancesAvailable();
+  void setCapacityState(std::string);
+  std::string getCapacityState();
+  void setDiversion(bool);
+  bool getDiversion();
 };
 
 

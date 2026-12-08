@@ -7,12 +7,60 @@
 
 namespace hospital_node
 {
-
-void Hospital::setAmbulances(int amount){
-  ambulances = amount;
+Hospital::Hospital(){
+  beds_total = 1000;
+  beds_available = 900;
+  icu_available = 100;
+  ambulances_available = 20;
+  capacity_state = "NORMAL";
+  diversion_active = false;
 }
-int Hospital::getAmbulances(){
-  return ambulances;
+
+void Hospital::setBedsTotal(int beds){
+  beds_total = beds;
+}
+
+int Hospital::getBedsTotal(){
+  return beds_total;
+}
+
+void Hospital::setBedsAvailable(int beds){
+  beds_available = beds;
+}
+
+int Hospital::getBedsAvailable(){
+  return beds_available;
+}
+
+void Hospital::setIcuAvailable(int icu){
+  icu_available = icu;
+}
+
+int Hospital::getIcuAvailable(){
+  return icu_available;
+}
+
+void Hospital::setAmbulancesAvailable(int amount){
+  ambulances_available = amount;
+}
+int Hospital::getAmbulancesAvailable(){
+  return ambulances_available;
+}
+
+void Hospital::setCapacityState(std::string state){
+  capacity_state = state;
+}
+
+std::string Hospital::getCapacityState(){
+  return capacity_state;
+}
+
+void Hospital::setDiversion(bool diversion){
+  diversion_active = diversion;
+}
+
+bool Hospital::getDiversion(){
+  return diversion_active;
 }
 
   // using EmergencyAlert = smart_city_interfaces::msg::EmergencyAlert;
