@@ -176,3 +176,47 @@ For integration (Weeks 3–4) everyone uses the same agreed domain ID (e.g. `exp
 | My package is not built | Remove `COLCON_IGNORE` (done by `tools/new_node.sh`). |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the Git workflow, interface-freeze rules and the lecturer set-up checklist.
+
+""[ERROR] [hospital_monitor-1]: process has died [pid 37307, exit code -11, cmd '/home/ubuntu/smart_city_ws/install/hospital_node/lib/hospital_node/hospital_monitor --ros-args -r __node:=hospital_monitor --params-file /home/ubuntu/smart_city_ws/install/hospital_node/share/hospital_node/config/hospital_monitor.yaml'].
+" when trying to make a service call?"
+
+"Exit code `-11` = **SIGSEGV** — a segfault inside `hospital_monitor`, not a ROS/launch problem. The process crashed in C++ when you made the service call. Common causes in a node like this:
+
+1. **Null/dangling pointer in the service handler** — `sources_` holds `std::unique_ptr<Patient>`; if the handler dereferences a patient that was never created, or one that was erased, you get a segfault.
+2. **Uninitialized member** — a shared_ptr/raw pointer created lazily (e.g. the `/system/register` client) used before it exists.
+3. **Threading** — callback groups / executor spinning, handler touching `sources_` while another thread mutates it → data race → segfault.
+4. **Bad param** — YAML param with wrong type loaded into a field the service handler uses.
+
+## How to pinpoint it (fast)
+
+Run the node under gdb and trigger the same service call:
+
+```bash
+gdb --args /home/ubuntu/smart_city_ws/install/hospital_node/lib/hospital_node/hospital_monitor \
+  --ros-args -r __node:=hospital_monitor \
+  --params-file /home/ubuntu/smart_city_ws/install/hospital_node/share/hospital_node/config/hospital_monitor.yaml
+```
+
+In gdb: `run`, then in another terminal issue the service call. When it segfaults:
+
+```
+bt
+```
+
+The backtrace names the exact function and line. That's the answer — not guesswork.
+
+## Also check
+
+```bash
+coredumpctl list          # if systemd-coredump is enabled
+coredumpctl gdb <pid>
+```
+
+or look at the ROS log for that run — sometimes there's a preceding `WARN`/`ERROR` from the node just before the crash.
+
+## Important for your test
+
+The segfault means the node dies mid-test, so `assertWaitFor` will never see the log — that's why it times out. **Fix the crash first**, then the integration test has a chance. The test is now correctly written (publish + wait); the remaining failure is a bug in `hospital_monitor` itself.
+
+If you can paste the service handler code (the function invoked by the service call), I can point at the likely null-deref. But the `bt` output is definitive — run it."
+
