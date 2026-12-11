@@ -61,17 +61,20 @@ public:
 };
 
 class EmergencyPatient : public Patient {
+public:
   Ward requiredWard() const override;
   int expectedStayMinutes() const override;
   int priority() const override;
 };
 
 class CardiacPatient : public Patient {
+public:
   Ward requiredWard() const override;
   int expectedStayMinutes() const override;
   int priority() const override;
 };
 class GeneralPatient : public Patient {
+public:
   Ward requiredWard() const override;
   int expectedStayMinutes() const override;
   int priority() const override;

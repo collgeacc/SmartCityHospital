@@ -64,6 +64,9 @@ public:
   void registerNode() override;
   void publishHealth() override;
 
+  //added
+  void discargeReadinessBeds();
+
 private:
   // remove later
   using Weather = smart_city_interfaces::msg::Weather;
@@ -116,8 +119,13 @@ private:
   std::string latest_alert_id_;
   std::string latest_capacity_state_;
   double capacity_occupied_percentage;
-  double event_attendance_threshold_{10000};
+  double event_attendance_threshold_{20000};
   std::string latest_event_name_;
+  int event_reserved_beds_;
+  double occupied_busy_threshold_;
+  double occupied_critical_threshold_;
+  double discharge_rate_hz_{0.5};
+  double hospital_beds_total_{1000};
 
 
   // Latest data received from other nodes
@@ -147,6 +155,10 @@ private:
 
   rclcpp::TimerBase::SharedPtr update_timer_;
   rclcpp::TimerBase::SharedPtr heartbeat_timer_;
+  
+  // added
+  rclcpp::TimerBase::SharedPtr discharge_timer_;
+
   rclcpp::node_interfaces::OnSetParametersCallbackHandle::SharedPtr param_cb_handle_;
 
   // Registration and heartbeat helper (composition)

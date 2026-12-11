@@ -13,17 +13,27 @@ using hospital_node::EmergencyPatient;
 using hospital_node::CardiacPatient;
 using hospital_node::GeneralPatient;
 
+
 TEST(HospitalSource, EmergencyPatient)
 {
-  EXPECT_EQ(2 + 2, 4);
+  EmergencyPatient patient;
+  EXPECT_EQ(patient.requiredWard(), hospital_node::FIRE);
+  EXPECT_EQ(patient.expectedStayMinutes(), 3);
+  EXPECT_EQ(patient.priority(), 2);
 }
 
 TEST(HospitalSource, CardiacPatient)
 {
-  EXPECT_EQ(2 + 2, 4);
+  CardiacPatient patient;
+  EXPECT_EQ(patient.requiredWard(), hospital_node::MEDICAL);
+  EXPECT_EQ(patient.expectedStayMinutes(), 2);
+  EXPECT_EQ(patient.priority(), 1);
 }
 
 TEST(HospitalSource, GeneralPatient)
 {
-  EXPECT_EQ(2 + 2, 4);
+  GeneralPatient patient;
+  EXPECT_EQ(patient.requiredWard(), hospital_node::GENARAL);
+  EXPECT_EQ(patient.expectedStayMinutes(), 1);
+  EXPECT_EQ(patient.priority(), 3);
 }

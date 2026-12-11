@@ -52,6 +52,14 @@ void TemplateNode::initialize()
   student_id_ = static_cast<int>(declare_parameter<int64_t>("student_id", 0));
   publish_rate_hz_ = declare_parameter<double>("publish_rate_hz", 1.0);
   hot_threshold_c_ = declare_parameter<double>("hot_threshold_c", 30.0);
+
+  // added
+  event_attendance_threshold_ = declare_parameter<double>("event_attendance_threshold", 20000);
+  occupied_busy_threshold_ = declare_parameter<double>("occupied_busy_threshold", 0.75);
+  occupied_critical_threshold_ = declare_parameter<double>("occupied_critical_threshold", 0.9);
+  discharge_rate_hz_ = declare_parameter<double>("discharge_rate_hz", 0.5);
+  hospital_beds_total_ = declare_parameter<double>("hospital_beds_total", 1000);
+
   if (publish_rate_hz_ <= 0.0) {
     RCLCPP_WARN(get_logger(), "publish_rate_hz must be > 0; using 1.0");
     publish_rate_hz_ = 1.0;
@@ -106,10 +114,16 @@ void TemplateNode::initialize()
   // 6. Timers. Never block inside a callback.
   start_time_ = now();
   last_update_ = now();
+
   const auto period = std::chrono::duration<double>(1.0 / publish_rate_hz_);
   update_timer_ = create_wall_timer(
     std::chrono::duration_cast<std::chrono::nanoseconds>(period), [this]() {update();});
   heartbeat_timer_ = create_wall_timer(1s, [this]() {publishHealth();});
+  
+  // added
+  const auto discharge_period = std::chrono::duration<double>(1.0 / discharge_rate_hz_);
+  discharge_timer_ = create_wall_timer(
+    std::chrono::duration_cast<std::chrono::nanoseconds>(discharge_period), [this]() {discargeReadinessBeds();});
 
   RCLCPP_INFO(
     get_logger(), "%s initialised (student %d, %.1f Hz)", get_name(), student_id_,
@@ -129,9 +143,9 @@ void TemplateNode::update()
   // hospital capacity
   capacity_occupied_percentage = 1 - ((double)hospital.getBedsAvailable() / (double)hospital.getBedsTotal()); // cast to doubles to stop dividing to 0!
   // capacity_occupied_percentage = 9 * 0.1;
-  if(capacity_occupied_percentage < 0.75) latest_capacity_state_ = "NORMAL";
-  if(capacity_occupied_percentage >= 0.75 && capacity_occupied_percentage <= 0.9) latest_capacity_state_ = "BUSY";
-  if(capacity_occupied_percentage > 0.9){
+  if(capacity_occupied_percentage < occupied_busy_threshold_) latest_capacity_state_ = "NORMAL";
+  if(capacity_occupied_percentage >= occupied_busy_threshold_ && capacity_occupied_percentage <= occupied_critical_threshold_) latest_capacity_state_ = "BUSY";
+  if(capacity_occupied_percentage > occupied_critical_threshold_){
     latest_capacity_state_ = "CRITICAL";
     if(!hospital.getDiversion()){
       hospital.setDiversion(true);
@@ -150,7 +164,8 @@ void TemplateNode::update()
     latest_alert_id_ = latest_emergency_alert_->alert_id;
 
     // more patients in line with priority
-    for(int i = 0; i < latest_emergency_alert_->priority * 10; i++){
+    int patient_amount = latest_emergency_alert_->priority * 10;
+    for(int i = 0; i < patient_amount; i++){
       // patient Factory
       sources_.push_back(PatientFactory::create(latest_emergency_alert_));
       hospital.setBedsAvailable(hospital.getBedsAvailable() - 1);
@@ -158,7 +173,7 @@ void TemplateNode::update()
 
     RCLCPP_INFO_THROTTLE(
       get_logger(), *get_clock(), 5000, "Emergency Event of type %s : %i Patient(s) created",
-      latest_emergency_alert_->incident_type.c_str(), latest_emergency_alert_->priority);
+      latest_emergency_alert_->incident_type.c_str(), patient_amount);
   }
 
   // traffic density sub
@@ -184,12 +199,14 @@ void TemplateNode::update()
   // event info sub
   if(eventInfoIsFresh() && latest_event_info_->attendance >= event_attendance_threshold_ && latest_event_info_->event_name != latest_event_name_){
     latest_event_name_ = latest_event_info_->event_name;
-    hospital.setBedsAvailable(hospital.getBedsAvailable() - 100);
+
+    event_reserved_beds_ = 100;
+    hospital.setBedsAvailable(hospital.getBedsAvailable() - event_reserved_beds_);
 
     RCLCPP_INFO_THROTTLE(
       get_logger(), *get_clock(), 5000, "Major %s Event of %i attendies: 100 beds reserved ", latest_event_info_->event_name.c_str(),  latest_event_info_->attendance);
   }
-
+  
   // Example of a subscription changing the node's behaviour, with stale-data handling.
   if (weatherIsFresh() && latest_weather_->temperature >= hot_threshold_c_) {
     value += 10.0;
@@ -237,7 +254,10 @@ void TemplateNode::registerNode()
   // TODO(student): list your real topics so the dashboard can check the wiring.
   description.published_topics = {kExampleTopic};
   description.subscribed_topics = {smart_city::topics::WEATHER};
+  // added
   description.subscribed_topics = {smart_city::topics::EMERGENCY_ALERTS};
+  description.subscribed_topics = {smart_city::topics::TRAFFIC_DENSITY};
+  description.subscribed_topics = {smart_city::topics::EVENTS};
 
   system_ = std::make_unique<smart_city::SystemServices>(this, std::move(description));
   system_->startRegistration();   // non-blocking; retries until the dashboard answers
@@ -247,8 +267,17 @@ void TemplateNode::publishHealth()
 {
   using smart_city_interfaces::msg::Heartbeat;
   // TODO(student): decide what OK / DEGRADED / FAULT mean for your node.
-  const std::string status = weatherIsFresh() ? Heartbeat::STATUS_OK : Heartbeat::STATUS_DEGRADED;
+  // if any of the subscribers are fresh, the node is treated as ok
+  const std::string status = (emergencyAlertIsFresh() || trafficeDensityIsFresh() || eventInfoIsFresh()) ? Heartbeat::STATUS_OK : Heartbeat::STATUS_DEGRADED;
   system_->publishHeartbeat(status);
+}
+
+void TemplateNode::discargeReadinessBeds(){
+  // decrimint beds allocated to event readiness
+  if(event_reserved_beds_ > 0){
+    event_reserved_beds_--;
+    hospital.setBedsAvailable(hospital.getBedsAvailable() + 1);
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -266,10 +295,18 @@ void TemplateNode::onGetStatus(
   const std::shared_ptr<GetStatus::Request> /*request*/,
   std::shared_ptr<GetStatus::Response> response)
 {
+  int EmergencyPatient_count = 0, CardiacPatient_count = 0, GeneralPatient_count = 0;
+
+  for (const auto & source : sources_) {
+    if(source->requiredWard() == hospital_node::GENARAL) GeneralPatient_count++;
+    if(source->requiredWard() == hospital_node::MEDICAL) CardiacPatient_count++;
+    if(source->requiredWard() == hospital_node::FIRE) EmergencyPatient_count++;
+  }
+
   std::ostringstream text;
-  text << "value=" << latest_value_ << ", sources=" << sources_.size()
-       << ", weather=" << (weatherIsFresh() ? "fresh" : "stale/none")
-       << ", registered=" << (system_ && system_->isRegistered() ? "yes" : "no");
+  text << "General Patient(s)=" << GeneralPatient_count
+       << ", Cardiac Patient(s)=" << CardiacPatient_count
+       << ", Emergency Patient(s)=" << EmergencyPatient_count;
 
   response->node_name = get_name();
   response->healthy = weatherIsFresh();

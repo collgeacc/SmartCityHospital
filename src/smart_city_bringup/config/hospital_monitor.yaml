@@ -10,3 +10,9 @@
   ros__parameters:
     student_id: 19
     publish_rate_hz: 1.0
+    event_attendance_threshold: 20000
+    occupied_busy_threshold: 0.75
+    occupied_critical_threshold: 0.9
+    discharge_rate_hz: 0.5
+    hospital_beds_total: 1000
+

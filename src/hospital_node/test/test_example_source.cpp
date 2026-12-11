@@ -18,6 +18,7 @@ TEST(ExampleSource, ConstantSourceIsConstant)
   ConstantSource source(20.0);
   EXPECT_DOUBLE_EQ(source.sample(0.0), 20.0);
   EXPECT_DOUBLE_EQ(source.sample(123.4), 20.0);
+  EXPECT_EQ(1 + 1, 3);
 }
 
 TEST(ExampleSource, SineSourcePeaksAtQuarterPeriod)
