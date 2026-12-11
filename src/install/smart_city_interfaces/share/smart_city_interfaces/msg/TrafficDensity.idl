@@ -1,0 +1,42 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from smart_city_interfaces/msg/TrafficDensity.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+
+module smart_city_interfaces {
+  module msg {
+    module TrafficDensity_Constants {
+      const string LEVEL_LOW = "LOW";
+      const string LEVEL_MODERATE = "MODERATE";
+      const string LEVEL_HIGH = "HIGH";
+      const string LEVEL_SEVERE = "SEVERE";
+    };
+    @verbatim (language="comment", text=
+      "TrafficDensity.msg" "\n"
+      "Owner: Student 5 - Traffic Density Monitor  |  topic: /traffic/density" "\n"
+      "Part of smart_city_interfaces - frozen at the end of Week 1." "\n"
+      "Changes after the freeze need a reviewed pull request (see CONTRIBUTING.md).")
+    struct TrafficDensity {
+      @verbatim (language="comment", text=
+        "Time at which the data was produced (use node->now()).")
+      builtin_interfaces::msg::Time stamp;
+
+      string zone;
+
+      uint32 vehicle_count;
+
+      @verbatim (language="comment", text=
+        "total PCU / road capacity")
+      double congestion_index;
+
+      @verbatim (language="comment", text=
+        "one of the LEVEL_* constants")
+      string congestion_level;
+
+      @verbatim (language="comment", text=
+        "km/h")
+      double average_speed;
+    };
+  };
+};

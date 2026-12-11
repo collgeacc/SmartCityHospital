@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/ubuntu/smart_city_ws/src/build/hospital_node/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

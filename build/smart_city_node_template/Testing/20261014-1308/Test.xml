@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Site BuildName="(empty)"
+	BuildStamp="20261014-1308-Experimental"
+	Name="7b173ac14b70"
+	Generator="ctest-4.2.3"
+	CompilerName="/usr/bin/c++"
+	CompilerVersion="15.2.0"
+	OSName="Linux"
+	Hostname="7b173ac14b70"
+	OSRelease="6.6.87.2-microsoft-standard-WSL2"
+	OSVersion="#1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025"
+	OSPlatform="x86_64"
+	Is64Bits="1"
+	VendorString="GenuineIntel"
+	VendorID="Intel Corporation"
+	FamilyID="6"
+	ModelID="186"
+	ModelName="13th Gen Intel(R) Core(TM) i7-1365U"
+	ProcessorCacheSize="12288"
+	NumberOfLogicalCPU="12"
+	NumberOfPhysicalCPU="6"
+	TotalVirtualMemory="2048"
+	TotalPhysicalMemory="7769"
+	LogicalProcessorsPerPhysical="2"
+	ProcessorClockFrequency="2688.01"
+	>
+	<Testing>
+		<StartDateTime>Oct 14 13:08 UTC</StartDateTime>
+		<StartTestTime>1791983295</StartTestTime>
+		<TestList>
+			<Test>./test_example_source</Test>
+		</TestList>
+		<Test Status="passed">
+			<Name>test_example_source</Name>
+			<Path>.</Path>
+			<FullName>./test_example_source</FullName>
+			<FullCommandLine>/usr/bin/python3 "-u" "/opt/ros/lyrical/share/ament_cmake_test/cmake/run_test.py" "/home/ubuntu/ROS2_WS/smart_city/build/smart_city_node_template/test_results/smart_city_node_template/test_example_source.gtest.xml" "--package-name" "smart_city_node_template" "--output-file" "/home/ubuntu/ROS2_WS/smart_city/build/smart_city_node_template/ament_cmake_gtest/test_example_source.txt" "--command" "/home/ubuntu/ROS2_WS/smart_city/build/smart_city_node_template/test_example_source" "--gtest_output=xml:/home/ubuntu/ROS2_WS/smart_city/build/smart_city_node_template/test_results/smart_city_node_template/test_example_source.gtest.xml"</FullCommandLine>
+			<Results>
+				<NamedMeasurement type="numeric/double" name="Execution Time">
+					<Value>0.549374</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Processors">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Completion Status">
+					<Value>Completed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Command Line">
+					<Value>/usr/bin/python3 "-u" "/opt/ros/lyrical/share/ament_cmake_test/cmake/run_test.py" "/home/ubuntu/ROS2_WS/smart_city/build/smart_city_node_template/test_results/smart_city_node_template/test_example_source.gtest.xml" "--package-name" "smart_city_node_template" "--output-file" "/home/ubuntu/ROS2_WS/smart_city/build/smart_city_node_template/ament_cmake_gtest/test_example_source.txt" "--command" "/home/ubuntu/ROS2_WS/smart_city/build/smart_city_node_template/test_example_source" "--gtest_output=xml:/home/ubuntu/ROS2_WS/smart_city/build/smart_city_node_template/test_results/smart_city_node_template/test_example_source.gtest.xml"</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Environment">
+					<Value>#CTEST_RESOURCE_GROUP_COUNT=</Value>
+				</NamedMeasurement>
+				<Measurement>
+					<Value>-- run_test.py: invoking following command in '/home/ubuntu/ROS2_WS/smart_city/build/smart_city_node_template':
+ - /home/ubuntu/ROS2_WS/smart_city/build/smart_city_node_template/test_example_source --gtest_output=xml:/home/ubuntu/ROS2_WS/smart_city/build/smart_city_node_template/test_results/smart_city_node_template/test_example_source.gtest.xml
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from ExampleSource
+[ RUN      ] ExampleSource.ConstantSourceIsConstant
+[       OK ] ExampleSource.ConstantSourceIsConstant (0 ms)
+[ RUN      ] ExampleSource.SineSourcePeaksAtQuarterPeriod
+[       OK ] ExampleSource.SineSourcePeaksAtQuarterPeriod (0 ms)
+[ RUN      ] ExampleSource.PolymorphicCallsThroughBasePointer
+[       OK ] ExampleSource.PolymorphicCallsThroughBasePointer (0 ms)
+[----------] 3 tests from ExampleSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 3 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/ubuntu/ROS2_WS/smart_city/build/smart_city_node_template/test_results/smart_city_node_template/test_example_source.gtest.xml'
+-- run_test.py: verify result file '/home/ubuntu/ROS2_WS/smart_city/build/smart_city_node_template/test_results/smart_city_node_template/test_example_source.gtest.xml'
+</Value>
+				</Measurement>
+			</Results>
+			<Labels>
+				<Label>gtest</Label>
+			</Labels>
+		</Test>
+		<EndDateTime>Oct 14 13:08 UTC</EndDateTime>
+		<EndTestTime>1791983295</EndTestTime>
+		<ElapsedMinutes>0</ElapsedMinutes>
+	</Testing>
+</Site>

@@ -1,0 +1,47 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from smart_city_interfaces/msg/AirQuality.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+
+module smart_city_interfaces {
+  module msg {
+    module AirQuality_Constants {
+      const string CATEGORY_GOOD = "GOOD";
+      const string CATEGORY_MODERATE = "MODERATE";
+      const string CATEGORY_POOR = "POOR";
+      const string CATEGORY_VERY_POOR = "VERY_POOR";
+      const string CATEGORY_HAZARDOUS = "HAZARDOUS";
+    };
+    @verbatim (language="comment", text=
+      "AirQuality.msg" "\n"
+      "Owner: Student 2 - Air Quality Monitor  |  topic: /environment/air_quality" "\n"
+      "Part of smart_city_interfaces - frozen at the end of Week 1." "\n"
+      "Changes after the freeze need a reviewed pull request (see CONTRIBUTING.md).")
+    struct AirQuality {
+      @verbatim (language="comment", text=
+        "Time at which the data was produced (use node->now()).")
+      builtin_interfaces::msg::Time stamp;
+
+      @verbatim (language="comment", text=
+        "ppm")
+      double co2_ppm;
+
+      @verbatim (language="comment", text=
+        "micrograms per cubic metre")
+      double pm25;
+
+      @verbatim (language="comment", text=
+        "ppb")
+      double ozone;
+
+      @verbatim (language="comment", text=
+        "index value (scale documented by Student 2)")
+      uint16 aqi;
+
+      @verbatim (language="comment", text=
+        "one of the CATEGORY_* constants")
+      string category;
+    };
+  };
+};

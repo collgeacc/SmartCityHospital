@@ -1,0 +1,23 @@
+-- run_test.py: invoking following command in '/home/ubuntu/ROS2_WS/smart_city/build/smart_city_node_template':
+ - /home/ubuntu/ROS2_WS/smart_city/build/smart_city_node_template/test_example_source --gtest_output=xml:/home/ubuntu/ROS2_WS/smart_city/build/smart_city_node_template/test_results/smart_city_node_template/test_example_source.gtest.xml
+
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from ExampleSource
+[ RUN      ] ExampleSource.ConstantSourceIsConstant
+[       OK ] ExampleSource.ConstantSourceIsConstant (0 ms)
+[ RUN      ] ExampleSource.SineSourcePeaksAtQuarterPeriod
+[       OK ] ExampleSource.SineSourcePeaksAtQuarterPeriod (0 ms)
+[ RUN      ] ExampleSource.PolymorphicCallsThroughBasePointer
+[       OK ] ExampleSource.PolymorphicCallsThroughBasePointer (0 ms)
+[----------] 3 tests from ExampleSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 3 tests.
+
+
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/ubuntu/ROS2_WS/smart_city/build/smart_city_node_template/test_results/smart_city_node_template/test_example_source.gtest.xml'
+-- run_test.py: verify result file '/home/ubuntu/ROS2_WS/smart_city/build/smart_city_node_template/test_results/smart_city_node_template/test_example_source.gtest.xml'

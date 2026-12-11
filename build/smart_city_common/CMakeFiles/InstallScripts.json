@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/ubuntu/smart_city_ws/build/smart_city_common/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

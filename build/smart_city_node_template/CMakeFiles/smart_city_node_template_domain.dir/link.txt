@@ -1,0 +1,1 @@
+/usr/bin/c++ -fPIC -shared -Wl,--dependency-file=CMakeFiles/smart_city_node_template_domain.dir/link.d -Wl,-soname,libsmart_city_node_template_domain.so -o libsmart_city_node_template_domain.so CMakeFiles/smart_city_node_template_domain.dir/src/example_source.cpp.o

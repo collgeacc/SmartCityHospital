@@ -1,0 +1,5 @@
+source;share/smart_city_node_template/local_setup.bash
+source;share/smart_city_node_template/local_setup.dsv
+source;share/smart_city_node_template/local_setup.fish
+source;share/smart_city_node_template/local_setup.sh
+source;share/smart_city_node_template/local_setup.zsh

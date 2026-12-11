@@ -1,0 +1,2 @@
+/usr/bin/ar qc libhospital_node_domain.a CMakeFiles/hospital_node_domain.dir/src/hospital_source.cpp.o
+/usr/bin/ranlib libhospital_node_domain.a

@@ -1,0 +1,42 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from smart_city_interfaces/msg/FireStatus.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+
+module smart_city_interfaces {
+  module msg {
+    module FireStatus_Constants {
+      const string STATE_NORMAL = "NORMAL";
+      const string STATE_SUSPECTED = "SUSPECTED";
+      const string STATE_ALARM = "ALARM";
+      const string STATE_SUPPRESSED = "SUPPRESSED";
+    };
+    @verbatim (language="comment", text=
+      "FireStatus.msg" "\n"
+      "Owner: Student 18 - Fire Detection System  |  topic: /fire/status" "\n"
+      "Part of smart_city_interfaces - frozen at the end of Week 1." "\n"
+      "Changes after the freeze need a reviewed pull request (see CONTRIBUTING.md).")
+    struct FireStatus {
+      @verbatim (language="comment", text=
+        "Time at which the data was produced (use node->now()).")
+      builtin_interfaces::msg::Time stamp;
+
+      @verbatim (language="comment", text=
+        "subscribers should key on this field")
+      boolean alarm_active;
+
+      string zone;
+
+      @verbatim (language="comment", text=
+        "0-100")
+      double smoke_index;
+
+      @verbatim (language="comment", text=
+        "one of the STATE_* constants")
+      string state;
+
+      uint32 occupants_at_risk;
+    };
+  };
+};

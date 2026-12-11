@@ -1,0 +1,19 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : [],
+		"nodes" : []
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 9
+	},
+	"installers" : [],
+	"paths" : 
+	{
+		"build" : "smart_city_interfaces__py",
+		"source" : "/home/ubuntu/smart_city_ws/build/smart_city_interfaces/smart_city_interfaces__py"
+	}
+}

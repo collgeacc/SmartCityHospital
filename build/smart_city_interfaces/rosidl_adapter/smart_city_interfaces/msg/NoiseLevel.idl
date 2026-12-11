@@ -1,0 +1,37 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from smart_city_interfaces/msg/NoiseLevel.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+
+module smart_city_interfaces {
+  module msg {
+    module NoiseLevel_Constants {
+      const string CATEGORY_LOW = "LOW";
+      const string CATEGORY_MODERATE = "MODERATE";
+      const string CATEGORY_HIGH = "HIGH";
+    };
+    @verbatim (language="comment", text=
+      "NoiseLevel.msg" "\n"
+      "Owner: Student 3 - Noise Pollution Monitor  |  topic: /environment/noise" "\n"
+      "Part of smart_city_interfaces - frozen at the end of Week 1." "\n"
+      "Changes after the freeze need a reviewed pull request (see CONTRIBUTING.md).")
+    struct NoiseLevel {
+      @verbatim (language="comment", text=
+        "Time at which the data was produced (use node->now()).")
+      builtin_interfaces::msg::Time stamp;
+
+      string zone;
+
+      double level_db;
+
+      @verbatim (language="comment", text=
+        "one of the CATEGORY_* constants")
+      string category;
+
+      @verbatim (language="comment", text=
+        "name of the active noise strategy")
+      string strategy;
+    };
+  };
+};

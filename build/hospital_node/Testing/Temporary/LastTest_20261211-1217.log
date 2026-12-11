@@ -1,0 +1,64 @@
+Start testing: Dec 11 12:17 UTC
+----------------------------------------------------------
+1/1 Testing: test_hospital_source
+1/1 Test: test_hospital_source
+Command: "/usr/bin/python3" "-u" "/opt/ros/lyrical/share/ament_cmake_test/cmake/run_test.py" "/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml" "--package-name" "hospital_node" "--output-file" "/home/ubuntu/smart_city_ws/build/hospital_node/ament_cmake_gtest/test_hospital_source.txt" "--command" "/home/ubuntu/smart_city_ws/build/hospital_node/test_hospital_source" "--gtest_output=xml:/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml"
+Directory: /home/ubuntu/smart_city_ws/build/hospital_node
+"test_hospital_source" start time: Dec 11 12:17 UTC
+Output:
+----------------------------------------------------------
+-- run_test.py: invoking following command in '/home/ubuntu/smart_city_ws/build/hospital_node':
+ - /home/ubuntu/smart_city_ws/build/hospital_node/test_hospital_source --gtest_output=xml:/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from HospitalSource
+[ RUN      ] HospitalSource.EmergencyPatient
+/home/ubuntu/smart_city_ws/src/hospital_node/test/test_hospital_source.cpp:19: Failure
+Expected equality of these values:
+  patient.requiredWard()
+    Which is: 1
+  hospital_node::GENARAL
+    Which is: 0
+
+/home/ubuntu/smart_city_ws/src/hospital_node/test/test_hospital_source.cpp:20: Failure
+Expected equality of these values:
+  patient.expectedStayMinutes()
+    Which is: 3
+  76
+
+/home/ubuntu/smart_city_ws/src/hospital_node/test/test_hospital_source.cpp:21: Failure
+Expected equality of these values:
+  patient.priority()
+    Which is: 2
+  5
+
+[  FAILED  ] HospitalSource.EmergencyPatient (0 ms)
+[ RUN      ] HospitalSource.CardiacPatient
+[       OK ] HospitalSource.CardiacPatient (0 ms)
+[ RUN      ] HospitalSource.GeneralPatient
+[       OK ] HospitalSource.GeneralPatient (0 ms)
+[----------] 3 tests from HospitalSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (1 ms total)
+[  PASSED  ] 2 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] HospitalSource.EmergencyPatient
+
+ 1 FAILED TEST
+-- run_test.py: return code 1
+-- run_test.py: inject classname prefix into gtest result file '/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml'
+-- run_test.py: verify result file '/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml'
+<end of output>
+Test time =   0.62 sec
+----------------------------------------------------------
+Test Failed.
+"test_hospital_source" end time: Dec 11 12:17 UTC
+"test_hospital_source" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 11 12:17 UTC
+
+gtest =   0.62 sec*proc
+

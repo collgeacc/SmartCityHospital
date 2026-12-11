@@ -1,0 +1,119 @@
+Start testing: Dec 11 17:00 UTC
+----------------------------------------------------------
+1/2 Testing: test_hospital_source
+1/2 Test: test_hospital_source
+Command: "/usr/bin/python3" "-u" "/opt/ros/lyrical/share/ament_cmake_test/cmake/run_test.py" "/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml" "--package-name" "hospital_node" "--output-file" "/home/ubuntu/smart_city_ws/build/hospital_node/ament_cmake_gtest/test_hospital_source.txt" "--command" "/home/ubuntu/smart_city_ws/build/hospital_node/test_hospital_source" "--gtest_output=xml:/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml"
+Directory: /home/ubuntu/smart_city_ws/build/hospital_node
+"test_hospital_source" start time: Dec 11 17:00 UTC
+Output:
+----------------------------------------------------------
+-- run_test.py: invoking following command in '/home/ubuntu/smart_city_ws/build/hospital_node':
+ - /home/ubuntu/smart_city_ws/build/hospital_node/test_hospital_source --gtest_output=xml:/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from HospitalSource
+[ RUN      ] HospitalSource.EmergencyPatient
+[       OK ] HospitalSource.EmergencyPatient (0 ms)
+[ RUN      ] HospitalSource.CardiacPatient
+[       OK ] HospitalSource.CardiacPatient (0 ms)
+[ RUN      ] HospitalSource.GeneralPatient
+[       OK ] HospitalSource.GeneralPatient (0 ms)
+[----------] 3 tests from HospitalSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 3 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml'
+-- run_test.py: verify result file '/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml'
+<end of output>
+Test time =   0.58 sec
+----------------------------------------------------------
+Test Passed.
+"test_hospital_source" end time: Dec 11 17:00 UTC
+"test_hospital_source" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: test_test_integration.py
+2/2 Test: test_test_integration.py
+Command: "/usr/bin/python3" "-u" "/opt/ros/lyrical/share/ament_cmake_ros/cmake/run_test_isolated.py" "/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_test_integration.py.xunit.xml" "--package-name" "hospital_node" "--output-file" "/home/ubuntu/smart_city_ws/build/hospital_node/launch_test/test_test_integration.py.txt" "--env" "PYTHONDONTWRITEBYTECODE=1" "--command" "/usr/bin/python3" "-m" "launch_testing.launch_test" "/home/ubuntu/smart_city_ws/src/hospital_node/test/test_integration.py" "--junit-xml=/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_test_integration.py.xunit.xml" "--package-name=hospital_node"
+Directory: /home/ubuntu/smart_city_ws/build/hospital_node
+"test_test_integration.py" start time: Dec 11 17:00 UTC
+Output:
+----------------------------------------------------------
+-- run_test.py: extra environment variables:
+ - PYTHONDONTWRITEBYTECODE=1
+-- run_test.py: invoking following command in '/home/ubuntu/smart_city_ws/build/hospital_node':
+ - /opt/ros/lyrical/lib/rmw_test_fixture_implementation/run_rmw_isolated /usr/bin/python3 -m launch_testing.launch_test /home/ubuntu/smart_city_ws/src/hospital_node/test/test_integration.py --junit-xml=/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_test_integration.py.xunit.xml --package-name=hospital_node
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-12-11-17-00-05-284073-73e4f6fa7eac-20625
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [hospital_monitor-1]: process started with pid [20636]
+[hospital_monitor-1] [INFO] [1797008405.815456249] [hospital1]: hospital1 initialised (student 0, 1.0 Hz)
+test_logs_spawning (hospital_node.TestHospital.test_logs_spawning)
+Check whether logging properly ... [hospital_monitor-1] [INFO] [1797008407.821213359] [hospital1]: Waiting for /system/register (dashboard or registry_stub not running yet) - will keep retrying
+FAIL
+test_publishes_pose (hospital_node.TestHospital.test_publishes_pose)
+Check whether pose messages published ... ERROR
+
+======================================================================
+ERROR: test_publishes_pose (hospital_node.TestHospital.test_publishes_pose)
+Check whether pose messages published
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/smart_city_ws/src/hospital_node/test/test_integration.py", line 63, in test_publishes_pose
+    proc_output.assertWaitFor('Emergency Event of type TYPE_FIRE'
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    , timeout=10, steam='both')    # https://github.com/ros2/examples/blob/751731ef2726785985a74e33f1943b38f563952d/launch_testing/launch_testing_examples/launch_testing_examples/hello_world_launch_test.py for code to get the console.
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/launch_testing/io_handler.py", line 145, in assertWaitFor
+    success = self.waitFor(*args, **kwargs)
+TypeError: ActiveIoHandler.waitFor() got an unexpected keyword argument 'steam'. Did you mean 'stream'?
+
+======================================================================
+FAIL: test_logs_spawning (hospital_node.TestHospital.test_logs_spawning)
+Check whether logging properly
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/smart_city_ws/src/hospital_node/test/test_integration.py", line 71, in test_logs_spawning
+    proc_output.assertWaitFor(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        'Spawning Hospital monitor [hospital1] at x=',
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        timeout=5, stream='stderr')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/launch_testing/io_handler.py", line 146, in assertWaitFor
+    assert success, 'Waiting for output timed out'
+           ^^^^^^^
+AssertionError: Waiting for output timed out
+
+----------------------------------------------------------------------
+Ran 2 tests in 5.348s
+
+FAILED (failures=1, errors=1)
+[INFO] [hospital_monitor-1]: sending signal 'SIGINT' to process[hospital_monitor-1]
+[hospital_monitor-1] [INFO] [1797008411.246716780] [rclcpp]: signal_handler(signum=2)
+[INFO] [hospital_monitor-1]: process has finished cleanly [pid 20636]
+test_exit_codes (hospital_node.TestHospitalShutdown.test_exit_codes)
+Check if the processes exited normally. ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+-- run_test.py: return code 1
+-- run_test.py: verify result file '/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_test_integration.py.xunit.xml'
+<end of output>
+Test time =   9.43 sec
+----------------------------------------------------------
+Test Failed.
+"test_test_integration.py" end time: Dec 11 17:00 UTC
+"test_test_integration.py" time elapsed: 00:00:09
+----------------------------------------------------------
+
+End testing: Dec 11 17:00 UTC
+
+gtest =   0.58 sec*proc
+
+launch_test =   9.43 sec*proc
+

@@ -1,0 +1,12 @@
+# Parameters for fire_detection - Student 18: Fire Detection System
+# Package: fire_node   Group launch file: safety.launch.py
+# Publishes:  /fire/status
+# Subscribes: /buildings/hvac_status, /buildings/occupancy, /weather/data
+#
+# Loaded automatically by the group and master launch files.
+# Owner: Student 18. TODO(student): add every threshold, rate and model
+# constant used by your node (Part A, Section A5).
+/**:
+  ros__parameters:
+    student_id: 18
+    publish_rate_hz: 1.0

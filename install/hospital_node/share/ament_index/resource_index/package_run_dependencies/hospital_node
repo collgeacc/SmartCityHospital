@@ -1,0 +1,1 @@
+rclcpp;std_msgs;smart_city_interfaces;smart_city_common;launch;launch_ros;ament_cmake_gtest;ament_cmake_ros;launch_testing;launch_testing_ament_cmake;rclpy;hospital

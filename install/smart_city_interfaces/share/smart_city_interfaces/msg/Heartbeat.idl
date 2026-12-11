@@ -1,0 +1,35 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from smart_city_interfaces/msg/Heartbeat.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+
+module smart_city_interfaces {
+  module msg {
+    module Heartbeat_Constants {
+      const string STATUS_OK = "OK";
+      const string STATUS_DEGRADED = "DEGRADED";
+      const string STATUS_FAULT = "FAULT";
+    };
+    @verbatim (language="comment", text=
+      "Heartbeat.msg" "\n"
+      "Owner: Every node  |  topic: /system/heartbeat (1 Hz)" "\n"
+      "Part of smart_city_interfaces - frozen at the end of Week 1." "\n"
+      "Changes after the freeze need a reviewed pull request (see CONTRIBUTING.md).")
+    struct Heartbeat {
+      @verbatim (language="comment", text=
+        "Time at which the data was produced (use node->now()).")
+      builtin_interfaces::msg::Time stamp;
+
+      string node_name;
+
+      @verbatim (language="comment", text=
+        "1-21 (0 = lecturer / infrastructure)")
+      uint8 student_id;
+
+      @verbatim (language="comment", text=
+        "one of the STATUS_* constants")
+      string status;
+    };
+  };
+};

@@ -1,0 +1,33 @@
+{
+  "package_name": "smart_city_interfaces",
+  "non_idl_tuples": [
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:msg/AirQuality.msg",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:msg/ChargingLoad.msg",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:msg/CityHealth.msg",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:msg/CityWarning.msg",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:msg/EmergencyAlert.msg",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:msg/EnergyDemand.msg",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:msg/EventInfo.msg",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:msg/FireStatus.msg",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:msg/FloodRisk.msg",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:msg/GridStatus.msg",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:msg/Heartbeat.msg",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:msg/HospitalStatus.msg",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:msg/HvacStatus.msg",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:msg/LightingStatus.msg",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:msg/NodeList.msg",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:msg/NoiseLevel.msg",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:msg/Occupancy.msg",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:msg/ParkingStatus.msg",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:msg/SecurityStatus.msg",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:msg/TrafficDensity.msg",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:msg/TrafficLightState.msg",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:msg/TransportSchedule.msg",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:msg/WaterUsage.msg",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:msg/Weather.msg",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:srv/GetStatus.srv",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:srv/RegisterNode.srv",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:srv/SetStrategy.srv",
+    "/home/ubuntu/smart_city_ws/src/smart_city_interfaces:srv/RequestAdmission.srv"
+  ]
+}

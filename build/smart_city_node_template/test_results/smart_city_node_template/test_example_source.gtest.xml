@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="3" failures="0" disabled="0" errors="0" time="0." timestamp="2026-10-14T13:08:15.662" name="AllTests">
+  <testsuite name="ExampleSource" tests="3" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-10-14T13:08:15.662">
+    <testcase name="ConstantSourceIsConstant" file="/home/ubuntu/ROS2_WS/smart_city/smart_city_node_template/test/test_example_source.cpp" line="16" status="run" result="completed" time="0." timestamp="2026-10-14T13:08:15.662" classname="smart_city_node_template.ExampleSource" />
+    <testcase name="SineSourcePeaksAtQuarterPeriod" file="/home/ubuntu/ROS2_WS/smart_city/smart_city_node_template/test/test_example_source.cpp" line="23" status="run" result="completed" time="0." timestamp="2026-10-14T13:08:15.662" classname="smart_city_node_template.ExampleSource" />
+    <testcase name="PolymorphicCallsThroughBasePointer" file="/home/ubuntu/ROS2_WS/smart_city/smart_city_node_template/test/test_example_source.cpp" line="30" status="run" result="completed" time="0." timestamp="2026-10-14T13:08:15.662" classname="smart_city_node_template.ExampleSource" />
+  </testsuite>
+</testsuites>

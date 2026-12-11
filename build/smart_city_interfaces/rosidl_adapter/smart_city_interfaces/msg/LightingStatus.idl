@@ -1,0 +1,36 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from smart_city_interfaces/msg/LightingStatus.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+
+module smart_city_interfaces {
+  module msg {
+    module LightingStatus_Constants {
+      const string MODE_OFF = "OFF";
+      const string MODE_NORMAL = "NORMAL";
+      const string MODE_ECONOMY = "ECONOMY";
+      const string MODE_EMERGENCY = "EMERGENCY";
+    };
+    @verbatim (language="comment", text=
+      "LightingStatus.msg" "\n"
+      "Owner: Student 14 - Smart Lighting Controller  |  topic: /buildings/lighting_status" "\n"
+      "Part of smart_city_interfaces - frozen at the end of Week 1." "\n"
+      "Changes after the freeze need a reviewed pull request (see CONTRIBUTING.md).")
+    struct LightingStatus {
+      @verbatim (language="comment", text=
+        "Time at which the data was produced (use node->now()).")
+      builtin_interfaces::msg::Time stamp;
+
+      string zone;
+
+      @verbatim (language="comment", text=
+        "one of the MODE_* constants")
+      string mode;
+
+      double brightness_pct;
+
+      double power_kw;
+    };
+  };
+};

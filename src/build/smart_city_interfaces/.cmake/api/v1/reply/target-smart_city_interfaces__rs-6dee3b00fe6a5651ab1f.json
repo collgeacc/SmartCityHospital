@@ -1,0 +1,78 @@
+{
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_custom_target"
+		],
+		"files" : 
+		[
+			"/home/ubuntu/smart_city_ws/src/build/smart_city_interfaces/smart_city_interfaces__rs/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 32,
+				"parent" : 0
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 9
+	},
+	"id" : "smart_city_interfaces__rs::@e350ec3f80ada92ecf85",
+	"name" : "smart_city_interfaces__rs",
+	"paths" : 
+	{
+		"build" : "smart_city_interfaces__rs",
+		"source" : "/home/ubuntu/smart_city_ws/src/build/smart_city_interfaces/smart_city_interfaces__rs"
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "",
+			"sourceIndexes" : 
+			[
+				0
+			]
+		},
+		{
+			"name" : "CMake Rules",
+			"sourceIndexes" : 
+			[
+				1,
+				2
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 1,
+			"isGenerated" : true,
+			"path" : "/home/ubuntu/smart_city_ws/src/build/smart_city_interfaces/smart_city_interfaces__rs/CMakeFiles/smart_city_interfaces__rs",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "/home/ubuntu/smart_city_ws/src/build/smart_city_interfaces/smart_city_interfaces__rs/CMakeFiles/smart_city_interfaces__rs.rule",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "/home/ubuntu/smart_city_ws/src/build/smart_city_interfaces/rosidl_generator_rs/smart_city_interfaces/rust/src/lib.rs.rule",
+			"sourceGroupIndex" : 1
+		}
+	],
+	"type" : "UTILITY"
+}

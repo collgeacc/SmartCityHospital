@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Site BuildName="(empty)"
+	BuildStamp="20261112-1324-Experimental"
+	Name="73e4f6fa7eac"
+	Generator="ctest-4.2.3"
+	CompilerName="/usr/bin/c++"
+	CompilerVersion="15.2.0"
+	OSName="Linux"
+	Hostname="73e4f6fa7eac"
+	OSRelease="6.18.58.1-microsoft-standard-WSL2"
+	OSVersion="#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026"
+	OSPlatform="x86_64"
+	Is64Bits="1"
+	VendorString="GenuineIntel"
+	VendorID="Intel Corporation"
+	FamilyID="6"
+	ModelID="142"
+	ModelName="Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz"
+	ProcessorCacheSize="6144"
+	NumberOfLogicalCPU="8"
+	NumberOfPhysicalCPU="4"
+	TotalVirtualMemory="1024"
+	TotalPhysicalMemory="3843"
+	LogicalProcessorsPerPhysical="2"
+	ProcessorClockFrequency="1800"
+	>
+	<Testing>
+		<StartDateTime>Nov 12 13:24 UTC</StartDateTime>
+		<StartTestTime>1794489872</StartTestTime>
+		<TestList>
+			<Test>./test_example_source</Test>
+		</TestList>
+		<Test Status="passed">
+			<Name>test_example_source</Name>
+			<Path>.</Path>
+			<FullName>./test_example_source</FullName>
+			<FullCommandLine>/usr/bin/python3 "-u" "/opt/ros/lyrical/share/ament_cmake_test/cmake/run_test.py" "/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_example_source.gtest.xml" "--package-name" "hospital_node" "--output-file" "/home/ubuntu/smart_city_ws/build/hospital_node/ament_cmake_gtest/test_example_source.txt" "--command" "/home/ubuntu/smart_city_ws/build/hospital_node/test_example_source" "--gtest_output=xml:/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_example_source.gtest.xml"</FullCommandLine>
+			<Results>
+				<NamedMeasurement type="numeric/double" name="Execution Time">
+					<Value>0.61164</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Processors">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Completion Status">
+					<Value>Completed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Command Line">
+					<Value>/usr/bin/python3 "-u" "/opt/ros/lyrical/share/ament_cmake_test/cmake/run_test.py" "/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_example_source.gtest.xml" "--package-name" "hospital_node" "--output-file" "/home/ubuntu/smart_city_ws/build/hospital_node/ament_cmake_gtest/test_example_source.txt" "--command" "/home/ubuntu/smart_city_ws/build/hospital_node/test_example_source" "--gtest_output=xml:/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_example_source.gtest.xml"</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Environment">
+					<Value>#CTEST_RESOURCE_GROUP_COUNT=</Value>
+				</NamedMeasurement>
+				<Measurement>
+					<Value>-- run_test.py: invoking following command in '/home/ubuntu/smart_city_ws/build/hospital_node':
+ - /home/ubuntu/smart_city_ws/build/hospital_node/test_example_source --gtest_output=xml:/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_example_source.gtest.xml
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from ExampleSource
+[ RUN      ] ExampleSource.ConstantSourceIsConstant
+[       OK ] ExampleSource.ConstantSourceIsConstant (0 ms)
+[ RUN      ] ExampleSource.SineSourcePeaksAtQuarterPeriod
+[       OK ] ExampleSource.SineSourcePeaksAtQuarterPeriod (0 ms)
+[ RUN      ] ExampleSource.PolymorphicCallsThroughBasePointer
+[       OK ] ExampleSource.PolymorphicCallsThroughBasePointer (0 ms)
+[----------] 3 tests from ExampleSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 3 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_example_source.gtest.xml'
+-- run_test.py: verify result file '/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_example_source.gtest.xml'
+</Value>
+				</Measurement>
+			</Results>
+			<Labels>
+				<Label>gtest</Label>
+			</Labels>
+		</Test>
+		<EndDateTime>Nov 12 13:24 UTC</EndDateTime>
+		<EndTestTime>1794489872</EndTestTime>
+		<ElapsedMinutes>0</ElapsedMinutes>
+	</Testing>
+</Site>

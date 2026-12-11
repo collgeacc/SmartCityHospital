@@ -1,0 +1,50 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from smart_city_interfaces/msg/EventInfo.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+
+module smart_city_interfaces {
+  module msg {
+    module EventInfo_Constants {
+      const string TYPE_CONCERT = "CONCERT";
+      const string TYPE_SPORTS = "SPORTS";
+      const string TYPE_CONFERENCE = "CONFERENCE";
+      const string TYPE_OTHER = "OTHER";
+      const string STATUS_SCHEDULED = "SCHEDULED";
+      const string STATUS_ACTIVE = "ACTIVE";
+      const string STATUS_POSTPONED = "POSTPONED";
+      const string STATUS_SUSPENDED = "SUSPENDED";
+      const string STATUS_CANCELLED = "CANCELLED";
+    };
+    @verbatim (language="comment", text=
+      "EventInfo.msg" "\n"
+      "Owner: Student 20 - Event Management System  |  topic: /events/current" "\n"
+      "Part of smart_city_interfaces - frozen at the end of Week 1." "\n"
+      "Changes after the freeze need a reviewed pull request (see CONTRIBUTING.md).")
+    struct EventInfo {
+      @verbatim (language="comment", text=
+        "Time at which the data was produced (use node->now()).")
+      builtin_interfaces::msg::Time stamp;
+
+      string event_name;
+
+      string venue;
+
+      uint32 attendance;
+
+      @verbatim (language="comment", text=
+        "one of the TYPE_* constants (default so CLI injection works)")
+      @default (value="OTHER")
+      string event_type;
+
+      @verbatim (language="comment", text=
+        "one of the STATUS_* constants (default so CLI injection works)")
+      @default (value="ACTIVE")
+      string status;
+
+      @default (value=FALSE)
+      boolean outdoor;
+    };
+  };
+};

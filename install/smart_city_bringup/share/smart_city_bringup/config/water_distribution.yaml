@@ -1,0 +1,12 @@
+# Parameters for water_distribution - Student 11: Water Distribution System
+# Package: water_node   Group launch file: utilities.launch.py
+# Publishes:  /water/usage
+# Subscribes: /buildings/occupancy, /weather/data, /energy/grid_status
+#
+# Loaded automatically by the group and master launch files.
+# Owner: Student 11. TODO(student): add every threshold, rate and model
+# constant used by your node (Part A, Section A5).
+/**:
+  ros__parameters:
+    student_id: 11
+    publish_rate_hz: 1.0

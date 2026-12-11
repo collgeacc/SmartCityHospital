@@ -1,0 +1,113 @@
+Start testing: Dec 11 22:58 UTC
+----------------------------------------------------------
+1/2 Testing: test_hospital_source
+1/2 Test: test_hospital_source
+Command: "/usr/bin/python3" "-u" "/opt/ros/lyrical/share/ament_cmake_test/cmake/run_test.py" "/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml" "--package-name" "hospital_node" "--output-file" "/home/ubuntu/smart_city_ws/build/hospital_node/ament_cmake_gtest/test_hospital_source.txt" "--command" "/home/ubuntu/smart_city_ws/build/hospital_node/test_hospital_source" "--gtest_output=xml:/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml"
+Directory: /home/ubuntu/smart_city_ws/build/hospital_node
+"test_hospital_source" start time: Dec 11 22:58 UTC
+Output:
+----------------------------------------------------------
+-- run_test.py: invoking following command in '/home/ubuntu/smart_city_ws/build/hospital_node':
+ - /home/ubuntu/smart_city_ws/build/hospital_node/test_hospital_source --gtest_output=xml:/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from HospitalSource
+[ RUN      ] HospitalSource.EmergencyPatient
+[       OK ] HospitalSource.EmergencyPatient (0 ms)
+[ RUN      ] HospitalSource.CardiacPatient
+[       OK ] HospitalSource.CardiacPatient (0 ms)
+[ RUN      ] HospitalSource.GeneralPatient
+[       OK ] HospitalSource.GeneralPatient (0 ms)
+[----------] 3 tests from HospitalSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 3 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml'
+-- run_test.py: verify result file '/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml'
+<end of output>
+Test time =   0.30 sec
+----------------------------------------------------------
+Test Passed.
+"test_hospital_source" end time: Dec 11 22:58 UTC
+"test_hospital_source" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: test_test_integration.py
+2/2 Test: test_test_integration.py
+Command: "/usr/bin/python3" "-u" "/opt/ros/lyrical/share/ament_cmake_ros/cmake/run_test_isolated.py" "/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_test_integration.py.xunit.xml" "--package-name" "hospital_node" "--output-file" "/home/ubuntu/smart_city_ws/build/hospital_node/launch_test/test_test_integration.py.txt" "--env" "PYTHONDONTWRITEBYTECODE=1" "--command" "/usr/bin/python3" "-m" "launch_testing.launch_test" "/home/ubuntu/smart_city_ws/src/hospital_node/test/test_integration.py" "--junit-xml=/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_test_integration.py.xunit.xml" "--package-name=hospital_node"
+Directory: /home/ubuntu/smart_city_ws/build/hospital_node
+"test_test_integration.py" start time: Dec 11 22:58 UTC
+Output:
+----------------------------------------------------------
+-- run_test.py: extra environment variables:
+ - PYTHONDONTWRITEBYTECODE=1
+-- run_test.py: invoking following command in '/home/ubuntu/smart_city_ws/build/hospital_node':
+ - /opt/ros/lyrical/lib/rmw_test_fixture_implementation/run_rmw_isolated /usr/bin/python3 -m launch_testing.launch_test /home/ubuntu/smart_city_ws/src/hospital_node/test/test_integration.py --junit-xml=/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_test_integration.py.xunit.xml --package-name=hospital_node
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-12-11-22-58-28-145356-73e4f6fa7eac-39274
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [registry_stub-1]: process started with pid [39285]
+[INFO] [hospital_monitor-2]: process started with pid [39286]
+[registry_stub-1] [WARN] [1797029908.635871097] [registry_stub]: registry_stub running - development only. Stop it before starting dashboard_node.
+[hospital_monitor-2] [INFO] [1797029908.656275298] [hospital_monitor]: hospital_monitor initialised (student 19, 1.0 Hz)
+test_fire_alert (hospital_node.TestHospital.test_fire_alert)
+Check whether pose messages published ... [registry_stub-1] [INFO] [1797029910.674167558] [registry_stub]: REGISTER  hospital_monitor         student 19  pubs=1 subs=1
+[hospital_monitor-2] [INFO] [1797029910.677035359] [hospital_monitor]: Registered with dashboard: registered by registry_stub (development stub)
+[registry_stub-1] [INFO] [1797029913.636312448] [registry_stub]: 
+[registry_stub-1]   node                      registered  heartbeat  status
+[registry_stub-1]   hospital_monitor          yes         alive      DEGRADED
+[registry_stub-1] [INFO] [1797029918.636098740] [registry_stub]: 
+[registry_stub-1]   node                      registered  heartbeat  status
+[registry_stub-1]   hospital_monitor          yes         alive      DEGRADED
+[hospital_monitor-2] [INFO] [1797029919.656600675] [hospital_monitor]: Emergency Event of type TYPE_FIRE : 50 Patient(s) created
+ok
+test_logs_spawning (hospital_node.TestHospital.test_logs_spawning)
+Check whether logging properly ... ok
+test_normal (hospital_node.TestHospital.test_normal)
+Check whether pose messages published ... FAIL
+
+======================================================================
+FAIL: test_normal (hospital_node.TestHospital.test_normal)
+Check whether pose messages published
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/smart_city_ws/src/hospital_node/test/test_integration.py", line 73, in test_normal
+    self.assertTrue(msgs_rx, "no status message received")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : no status message received
+
+----------------------------------------------------------------------
+Ran 3 tests in 10.968s
+
+FAILED (failures=1)
+[INFO] [hospital_monitor-2]: sending signal 'SIGINT' to process[hospital_monitor-2]
+[INFO] [registry_stub-1]: sending signal 'SIGINT' to process[registry_stub-1]
+[hospital_monitor-2] [INFO] [1797029919.728474969] [rclcpp]: signal_handler(signum=2)
+[registry_stub-1] [INFO] [1797029919.728826669] [rclcpp]: signal_handler(signum=2)
+[INFO] [registry_stub-1]: process has finished cleanly [pid 39285]
+[INFO] [hospital_monitor-2]: process has finished cleanly [pid 39286]
+test_exit_codes (hospital_node.TestHospitalShutdown.test_exit_codes)
+Check if the processes exited normally. ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+-- run_test.py: return code 1
+-- run_test.py: verify result file '/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_test_integration.py.xunit.xml'
+<end of output>
+Test time =  13.36 sec
+----------------------------------------------------------
+Test Failed.
+"test_test_integration.py" end time: Dec 11 22:58 UTC
+"test_test_integration.py" time elapsed: 00:00:13
+----------------------------------------------------------
+
+End testing: Dec 11 22:58 UTC
+
+gtest =   0.30 sec*proc
+
+launch_test =  13.36 sec*proc
+

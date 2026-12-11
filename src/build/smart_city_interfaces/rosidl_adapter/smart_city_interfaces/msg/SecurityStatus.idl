@@ -1,0 +1,34 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from smart_city_interfaces/msg/SecurityStatus.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+
+module smart_city_interfaces {
+  module msg {
+    @verbatim (language="comment", text=
+      "SecurityStatus.msg" "\n"
+      "Owner: Student 16 - Security Monitoring System  |  topic: /security/status" "\n"
+      "Part of smart_city_interfaces - frozen at the end of Week 1." "\n"
+      "Changes after the freeze need a reviewed pull request (see CONTRIBUTING.md).")
+    struct SecurityStatus {
+      @verbatim (language="comment", text=
+        "Time at which the data was produced (use node->now()).")
+      builtin_interfaces::msg::Time stamp;
+
+      boolean intrusion_detected;
+
+      string location;
+
+      @verbatim (language="comment", text=
+        "0-10")
+      uint8 severity;
+
+      @verbatim (language="comment", text=
+        "e.g. CAMERA, MOTION, DOOR")
+      sequence<string> triggered_sensors;
+
+      boolean lockdown_recommended;
+    };
+  };
+};

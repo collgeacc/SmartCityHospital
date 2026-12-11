@@ -1,0 +1,42 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from smart_city_interfaces/msg/ParkingStatus.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+
+module smart_city_interfaces {
+  module msg {
+    module ParkingStatus_Constants {
+      const string AVAILABILITY_HIGH = "HIGH";
+      const string AVAILABILITY_MEDIUM = "MEDIUM";
+      const string AVAILABILITY_LOW = "LOW";
+      const string AVAILABILITY_FULL = "FULL";
+    };
+    @verbatim (language="comment", text=
+      "ParkingStatus.msg" "\n"
+      "Owner: Student 8 - Smart Parking System  |  topic: /parking/status" "\n"
+      "Part of smart_city_interfaces - frozen at the end of Week 1." "\n"
+      "Changes after the freeze need a reviewed pull request (see CONTRIBUTING.md).")
+    struct ParkingStatus {
+      @verbatim (language="comment", text=
+        "Time at which the data was produced (use node->now()).")
+      builtin_interfaces::msg::Time stamp;
+
+      uint32 total_spaces;
+
+      uint32 available_spaces;
+
+      double occupancy_pct;
+
+      @verbatim (language="comment", text=
+        "one of the AVAILABILITY_* constants")
+      string availability;
+
+      sequence<string> zone_names;
+
+      @verbatim (language="comment", text=
+        "same length and order as zone_names")
+      sequence<uint32> zone_available;
+    };
+  };
+};

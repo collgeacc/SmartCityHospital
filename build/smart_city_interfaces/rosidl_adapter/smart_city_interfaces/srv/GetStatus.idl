@@ -1,0 +1,25 @@
+// generated from rosidl_adapter/resource/srv.idl.em
+// with input from smart_city_interfaces/srv/GetStatus.srv
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+
+module smart_city_interfaces {
+  module srv {
+    @verbatim (language="comment", text=
+      "GetStatus.srv" "\n"
+      "Used by: Every node: /<area>/get_status")
+    struct GetStatus_Request {
+      uint8 structure_needs_at_least_one_member;
+    };
+    struct GetStatus_Response {
+      string node_name;
+
+      boolean healthy;
+
+      string status_text;
+
+      builtin_interfaces::msg::Time last_update;
+    };
+  };
+};

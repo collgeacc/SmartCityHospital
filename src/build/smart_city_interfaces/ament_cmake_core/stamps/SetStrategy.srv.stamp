@@ -1,0 +1,6 @@
+# SetStrategy.srv
+# Used by: Strategy nodes (3, 7, 9, 12, 15); optional for others
+string strategy_name
+---
+bool success
+string active_strategy

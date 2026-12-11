@@ -1,0 +1,55 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from smart_city_interfaces/msg/Weather.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+
+module smart_city_interfaces {
+  module msg {
+    module Weather_Constants {
+      const string CONDITION_CLEAR = "CLEAR";
+      const string CONDITION_RAIN = "RAIN";
+      const string CONDITION_HEAVY_RAIN = "HEAVY_RAIN";
+      const string CONDITION_STORM = "STORM";
+      const string CONDITION_HEATWAVE = "HEATWAVE";
+    };
+    @verbatim (language="comment", text=
+      "Weather.msg" "\n"
+      "Owner: Student 1 - Weather Station  |  topic: /weather/data" "\n"
+      "Part of smart_city_interfaces - frozen at the end of Week 1." "\n"
+      "Changes after the freeze need a reviewed pull request (see CONTRIBUTING.md).")
+    struct Weather {
+      @verbatim (language="comment", text=
+        "Time at which the data was produced (use node->now()).")
+      builtin_interfaces::msg::Time stamp;
+
+      @verbatim (language="comment", text=
+        "degrees Celsius")
+      double temperature;
+
+      @verbatim (language="comment", text=
+        "percent (0-100)")
+      double humidity;
+
+      @verbatim (language="comment", text=
+        "km/h")
+      double wind_speed;
+
+      @verbatim (language="comment", text=
+        "hPa")
+      double pressure;
+
+      @verbatim (language="comment", text=
+        "mm/h")
+      double rainfall;
+
+      @verbatim (language="comment", text=
+        "one of the CONDITION_* constants")
+      string condition;
+
+      @verbatim (language="comment", text=
+        "empty string when no alert is active")
+      string alert;
+    };
+  };
+};

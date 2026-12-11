@@ -1,0 +1,35 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from smart_city_interfaces/msg/CityWarning.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+
+module smart_city_interfaces {
+  module msg {
+    module CityWarning_Constants {
+      const string SEVERITY_INFO = "INFO";
+      const string SEVERITY_WARNING = "WARNING";
+      const string SEVERITY_CRITICAL = "CRITICAL";
+    };
+    @verbatim (language="comment", text=
+      "CityWarning.msg" "\n"
+      "Owner: Student 21 - City Operations Dashboard  |  topic: /city/warnings" "\n"
+      "Part of smart_city_interfaces - frozen at the end of Week 1." "\n"
+      "Changes after the freeze need a reviewed pull request (see CONTRIBUTING.md).")
+    struct CityWarning {
+      @verbatim (language="comment", text=
+        "Time at which the data was produced (use node->now()).")
+      builtin_interfaces::msg::Time stamp;
+
+      @verbatim (language="comment", text=
+        "one of the SEVERITY_* constants")
+      string severity;
+
+      @verbatim (language="comment", text=
+        "node or rule that raised the warning")
+      string source;
+
+      string message;
+    };
+  };
+};

@@ -1,0 +1,38 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from smart_city_interfaces/msg/Occupancy.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+
+module smart_city_interfaces {
+  module msg {
+    module Occupancy_Constants {
+      const string STATE_EMPTY = "EMPTY";
+      const string STATE_PARTIAL = "PARTIAL";
+      const string STATE_FULL = "FULL";
+      const string STATE_EVACUATING = "EVACUATING";
+    };
+    @verbatim (language="comment", text=
+      "Occupancy.msg" "\n"
+      "Owner: Student 13 - Building Occupancy Manager  |  topic: /buildings/occupancy" "\n"
+      "Part of smart_city_interfaces - frozen at the end of Week 1." "\n"
+      "Changes after the freeze need a reviewed pull request (see CONTRIBUTING.md).")
+    struct Occupancy {
+      @verbatim (language="comment", text=
+        "Time at which the data was produced (use node->now()).")
+      builtin_interfaces::msg::Time stamp;
+
+      string building_id;
+
+      uint32 occupant_count;
+
+      uint32 capacity;
+
+      @verbatim (language="comment", text=
+        "one of the STATE_* constants")
+      string state;
+
+      boolean lockdown;
+    };
+  };
+};

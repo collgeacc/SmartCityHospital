@@ -1,0 +1,26 @@
+// generated from rosidl_adapter/resource/srv.idl.em
+// with input from smart_city_interfaces/srv/RegisterNode.srv
+// generated code does not contain a copyright notice
+
+
+module smart_city_interfaces {
+  module srv {
+    @verbatim (language="comment", text=
+      "RegisterNode.srv" "\n"
+      "Used by: Server: Student 21 (/system/register). Client: every other node.")
+    struct RegisterNode_Request {
+      string node_name;
+
+      uint8 student_id;
+
+      sequence<string> published_topics;
+
+      sequence<string> subscribed_topics;
+    };
+    struct RegisterNode_Response {
+      boolean accepted;
+
+      string message;
+    };
+  };
+};

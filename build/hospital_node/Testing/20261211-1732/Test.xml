@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Site BuildName="(empty)"
+	BuildStamp="20261211-1732-Experimental"
+	Name="73e4f6fa7eac"
+	Generator="ctest-4.2.3"
+	CompilerName="/usr/bin/c++"
+	CompilerVersion="15.2.0"
+	OSName="Linux"
+	Hostname="73e4f6fa7eac"
+	OSRelease="6.18.58.1-microsoft-standard-WSL2"
+	OSVersion="#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026"
+	OSPlatform="x86_64"
+	Is64Bits="1"
+	VendorString="GenuineIntel"
+	VendorID="Intel Corporation"
+	FamilyID="6"
+	ModelID="142"
+	ModelName="Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz"
+	ProcessorCacheSize="6144"
+	NumberOfLogicalCPU="8"
+	NumberOfPhysicalCPU="4"
+	TotalVirtualMemory="1024"
+	TotalPhysicalMemory="3843"
+	LogicalProcessorsPerPhysical="2"
+	ProcessorClockFrequency="1800"
+	>
+	<Testing>
+		<StartDateTime>Dec 11 17:32 UTC</StartDateTime>
+		<StartTestTime>1797010379</StartTestTime>
+		<TestList>
+			<Test>./test_hospital_source</Test>
+			<Test>./test_test_integration.py</Test>
+		</TestList>
+		<Test Status="passed">
+			<Name>test_hospital_source</Name>
+			<Path>.</Path>
+			<FullName>./test_hospital_source</FullName>
+			<FullCommandLine>/usr/bin/python3 "-u" "/opt/ros/lyrical/share/ament_cmake_test/cmake/run_test.py" "/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml" "--package-name" "hospital_node" "--output-file" "/home/ubuntu/smart_city_ws/build/hospital_node/ament_cmake_gtest/test_hospital_source.txt" "--command" "/home/ubuntu/smart_city_ws/build/hospital_node/test_hospital_source" "--gtest_output=xml:/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml"</FullCommandLine>
+			<Results>
+				<NamedMeasurement type="numeric/double" name="Execution Time">
+					<Value>0.730305</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Processors">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Completion Status">
+					<Value>Completed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Command Line">
+					<Value>/usr/bin/python3 "-u" "/opt/ros/lyrical/share/ament_cmake_test/cmake/run_test.py" "/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml" "--package-name" "hospital_node" "--output-file" "/home/ubuntu/smart_city_ws/build/hospital_node/ament_cmake_gtest/test_hospital_source.txt" "--command" "/home/ubuntu/smart_city_ws/build/hospital_node/test_hospital_source" "--gtest_output=xml:/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml"</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Environment">
+					<Value>#CTEST_RESOURCE_GROUP_COUNT=</Value>
+				</NamedMeasurement>
+				<Measurement>
+					<Value>-- run_test.py: invoking following command in '/home/ubuntu/smart_city_ws/build/hospital_node':
+ - /home/ubuntu/smart_city_ws/build/hospital_node/test_hospital_source --gtest_output=xml:/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from HospitalSource
+[ RUN      ] HospitalSource.EmergencyPatient
+[       OK ] HospitalSource.EmergencyPatient (0 ms)
+[ RUN      ] HospitalSource.CardiacPatient
+[       OK ] HospitalSource.CardiacPatient (0 ms)
+[ RUN      ] HospitalSource.GeneralPatient
+[       OK ] HospitalSource.GeneralPatient (0 ms)
+[----------] 3 tests from HospitalSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (2 ms total)
+[  PASSED  ] 3 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml'
+-- run_test.py: verify result file '/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml'
+</Value>
+				</Measurement>
+			</Results>
+			<Labels>
+				<Label>gtest</Label>
+			</Labels>
+		</Test>
+		<Test Status="failed">
+			<Name>test_test_integration.py</Name>
+			<Path>.</Path>
+			<FullName>./test_test_integration.py</FullName>
+			<FullCommandLine>/usr/bin/python3 "-u" "/opt/ros/lyrical/share/ament_cmake_ros/cmake/run_test_isolated.py" "/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_test_integration.py.xunit.xml" "--package-name" "hospital_node" "--output-file" "/home/ubuntu/smart_city_ws/build/hospital_node/launch_test/test_test_integration.py.txt" "--env" "PYTHONDONTWRITEBYTECODE=1" "--command" "/usr/bin/python3" "-m" "launch_testing.launch_test" "/home/ubuntu/smart_city_ws/src/hospital_node/test/test_integration.py" "--junit-xml=/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_test_integration.py.xunit.xml" "--package-name=hospital_node"</FullCommandLine>
+			<Results>
+				<NamedMeasurement type="text/string" name="Exit Code">
+					<Value>Failed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Exit Value">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Execution Time">
+					<Value>21.7507</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Processors">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Completion Status">
+					<Value>Completed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Command Line">
+					<Value>/usr/bin/python3 "-u" "/opt/ros/lyrical/share/ament_cmake_ros/cmake/run_test_isolated.py" "/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_test_integration.py.xunit.xml" "--package-name" "hospital_node" "--output-file" "/home/ubuntu/smart_city_ws/build/hospital_node/launch_test/test_test_integration.py.txt" "--env" "PYTHONDONTWRITEBYTECODE=1" "--command" "/usr/bin/python3" "-m" "launch_testing.launch_test" "/home/ubuntu/smart_city_ws/src/hospital_node/test/test_integration.py" "--junit-xml=/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_test_integration.py.xunit.xml" "--package-name=hospital_node"</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Environment">
+					<Value>#CTEST_RESOURCE_GROUP_COUNT=</Value>
+				</NamedMeasurement>
+				<Measurement>
+					<Value>-- run_test.py: extra environment variables:
+ - PYTHONDONTWRITEBYTECODE=1
+-- run_test.py: invoking following command in '/home/ubuntu/smart_city_ws/build/hospital_node':
+ - /opt/ros/lyrical/lib/rmw_test_fixture_implementation/run_rmw_isolated /usr/bin/python3 -m launch_testing.launch_test /home/ubuntu/smart_city_ws/src/hospital_node/test/test_integration.py --junit-xml=/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_test_integration.py.xunit.xml --package-name=hospital_node
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-12-11-17-33-05-156199-73e4f6fa7eac-22528
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [registry_stub-1]: process started with pid [22539]
+[INFO] [hospital_monitor-2]: process started with pid [22540]
+test_logs_spawning (hospital_node.TestHospital.test_logs_spawning)
+Check whether logging properly ... [registry_stub-1] [WARN] [1797010386.121096954] [registry_stub]: registry_stub running - development only. Stop it before starting dashboard_node.
+[hospital_monitor-2] [INFO] [1797010386.134649054] [hospital_monitor]: hospital_monitor initialised (student 19, 1.0 Hz)
+[registry_stub-1] [INFO] [1797010388.167886575] [registry_stub]: REGISTER  hospital_monitor         student 19  pubs=1 subs=1
+[hospital_monitor-2] [INFO] [1797010388.171529075] [hospital_monitor]: Registered with dashboard: registered by registry_stub (development stub)
+[registry_stub-1] [INFO] [1797010391.121214614] [registry_stub]: 
+[registry_stub-1]   node                      registered  heartbeat  status
+[registry_stub-1]   hospital_monitor          yes         alive      DEGRADED
+FAIL
+test_publishes_pose (hospital_node.TestHospital.test_publishes_pose)
+Check whether pose messages published ... [registry_stub-1] [INFO] [1797010396.121187271] [registry_stub]: 
+[registry_stub-1]   node                      registered  heartbeat  status
+[registry_stub-1]   hospital_monitor          yes         alive      DEGRADED
+[registry_stub-1] [INFO] [1797010401.121515358] [registry_stub]: 
+[registry_stub-1]   node                      registered  heartbeat  status
+[registry_stub-1]   hospital_monitor          yes         alive      DEGRADED
+FAIL
+
+======================================================================
+FAIL: test_logs_spawning (hospital_node.TestHospital.test_logs_spawning)
+Check whether logging properly
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/smart_city_ws/src/hospital_node/test/test_integration.py", line 81, in test_logs_spawning
+    proc_output.assertWaitFor(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        'hospital1 initialised (student 0, 1.0 Hz)',
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        timeout=5, stream='stderr')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/launch_testing/io_handler.py", line 146, in assertWaitFor
+    assert success, 'Waiting for output timed out'
+           ^^^^^^^
+AssertionError: Waiting for output timed out
+
+======================================================================
+FAIL: test_publishes_pose (hospital_node.TestHospital.test_publishes_pose)
+Check whether pose messages published
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/smart_city_ws/src/hospital_node/test/test_integration.py", line 73, in test_publishes_pose
+    proc_output.assertWaitFor('Emergency Event of type TYPE_FIRE'
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    , timeout=10, stream='stderr')    # https://github.com/ros2/examples/blob/751731ef2726785985a74e33f1943b38f563952d/launch_testing/launch_testing_examples/launch_testing_examples/hello_world_launch_test.py for code to get the console.
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/launch_testing/io_handler.py", line 146, in assertWaitFor
+    assert success, 'Waiting for output timed out'
+           ^^^^^^^
+AssertionError: Waiting for output timed out
+
+----------------------------------------------------------------------
+Ran 2 tests in 15.797s
+
+FAILED (failures=2)
+[INFO] [hospital_monitor-2]: sending signal 'SIGINT' to process[hospital_monitor-2]
+[INFO] [registry_stub-1]: sending signal 'SIGINT' to process[registry_stub-1]
+[hospital_monitor-2] [INFO] [1797010401.655618946] [rclcpp]: signal_handler(signum=2)
+[registry_stub-1] [INFO] [1797010401.658268946] [rclcpp]: signal_handler(signum=2)
+[INFO] [registry_stub-1]: process has finished cleanly [pid 22539]
+[INFO] [hospital_monitor-2]: process has finished cleanly [pid 22540]
+test_exit_codes (hospital_node.TestHospitalShutdown.test_exit_codes)
+Check if the processes exited normally. ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+-- run_test.py: return code 1
+-- run_test.py: verify result file '/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_test_integration.py.xunit.xml'
+</Value>
+				</Measurement>
+			</Results>
+			<Labels>
+				<Label>launch_test</Label>
+			</Labels>
+		</Test>
+		<EndDateTime>Dec 11 17:33 UTC</EndDateTime>
+		<EndTestTime>1797010402</EndTestTime>
+		<ElapsedMinutes>0</ElapsedMinutes>
+	</Testing>
+</Site>

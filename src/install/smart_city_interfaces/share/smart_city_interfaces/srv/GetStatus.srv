@@ -1,0 +1,7 @@
+# GetStatus.srv
+# Used by: Every node: /<area>/get_status
+---
+string node_name
+bool healthy
+string status_text
+builtin_interfaces/Time last_update

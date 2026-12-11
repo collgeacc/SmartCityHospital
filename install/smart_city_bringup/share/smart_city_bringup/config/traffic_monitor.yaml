@@ -1,0 +1,12 @@
+# Parameters for traffic_monitor - Student 5: Traffic Density Monitor
+# Package: traffic_node   Group launch file: transport.launch.py
+# Publishes:  /traffic/density
+# Subscribes: /events/current, /weather/data, /environment/flood_risk
+#
+# Loaded automatically by the group and master launch files.
+# Owner: Student 5. TODO(student): add every threshold, rate and model
+# constant used by your node (Part A, Section A5).
+/**:
+  ros__parameters:
+    student_id: 5
+    publish_rate_hz: 1.0

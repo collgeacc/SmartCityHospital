@@ -1,0 +1,36 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from smart_city_interfaces/msg/WaterUsage.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+
+module smart_city_interfaces {
+  module msg {
+    @verbatim (language="comment", text=
+      "WaterUsage.msg" "\n"
+      "Owner: Student 11 - Water Distribution System  |  topic: /water/usage" "\n"
+      "Part of smart_city_interfaces - frozen at the end of Week 1." "\n"
+      "Changes after the freeze need a reviewed pull request (see CONTRIBUTING.md).")
+    struct WaterUsage {
+      @verbatim (language="comment", text=
+        "Time at which the data was produced (use node->now()).")
+      builtin_interfaces::msg::Time stamp;
+
+      @verbatim (language="comment", text=
+        "litres per second")
+      double demand_lps;
+
+      double pressure_bar;
+
+      double reservoir_level_pct;
+
+      @verbatim (language="comment", text=
+        "used by the Flood Monitoring System")
+      double drainage_load_pct;
+
+      @verbatim (language="comment", text=
+        "e.g. NORMAL, RESTRICTED")
+      string mode;
+    };
+  };
+};

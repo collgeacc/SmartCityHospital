@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/ubuntu/ROS2_WS/smart_city/build/scenario_publishers/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

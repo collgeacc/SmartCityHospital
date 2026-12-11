@@ -1,0 +1,34 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from smart_city_interfaces/msg/TransportSchedule.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+
+module smart_city_interfaces {
+  module msg {
+    @verbatim (language="comment", text=
+      "TransportSchedule.msg" "\n"
+      "Owner: Student 7 - Public Transport Scheduler  |  topic: /transport/schedule" "\n"
+      "Part of smart_city_interfaces - frozen at the end of Week 1." "\n"
+      "Changes after the freeze need a reviewed pull request (see CONTRIBUTING.md).")
+    struct TransportSchedule {
+      @verbatim (language="comment", text=
+        "Time at which the data was produced (use node->now()).")
+      builtin_interfaces::msg::Time stamp;
+
+      @verbatim (language="comment", text=
+        "name of the active scheduling strategy")
+      string strategy;
+
+      double average_delay_min;
+
+      double services_per_hour;
+
+      uint32 extra_services;
+
+      @verbatim (language="comment", text=
+        "e.g. NORMAL, DISRUPTED, EVENT")
+      string service_status;
+    };
+  };
+};

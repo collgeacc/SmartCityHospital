@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="hospital_node.test_integration" tests="3" failures="0" errors="0" time="10.871"><testsuite name="hospital_node.test_integration.launch_tests" tests="3" failures="0" errors="0" skipped="0" time="10.871"><testcase classname="hospital_node.TestHospital" name="test_fire_alert" time="10.848" /><testcase classname="hospital_node.TestHospital" name="test_logs_spawning" time="0.024" /><testcase classname="hospital_node.TestHospitalShutdown" name="test_exit_codes" time="0.0" /></testsuite></testsuites>

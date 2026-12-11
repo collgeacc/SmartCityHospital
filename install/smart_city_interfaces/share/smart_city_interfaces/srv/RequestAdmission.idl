@@ -1,0 +1,20 @@
+// generated from rosidl_adapter/resource/srv.idl.em
+// with input from smart_city_interfaces/srv/RequestAdmission.srv
+// generated code does not contain a copyright notice
+
+
+module smart_city_interfaces {
+  module srv {
+    @verbatim (language="comment", text=
+      "RequestAdmission.srv" "\n"
+      "Used by: Server: Hospitcal Node 21 (/health/request_admission); Client: every other node")
+    struct RequestAdmission_Request {
+      uint8 patient_type;
+    };
+    struct RequestAdmission_Response {
+      boolean accepted;
+
+      string ward;
+    };
+  };
+};

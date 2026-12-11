@@ -1,0 +1,46 @@
+-- run_test.py: extra environment variables:
+ - PYTHONDONTWRITEBYTECODE=1
+-- run_test.py: invoking following command in '/home/ubuntu/smart_city_ws/build/hospital_node':
+ - /opt/ros/lyrical/lib/rmw_test_fixture_implementation/run_rmw_isolated /usr/bin/python3 -m launch_testing.launch_test /home/ubuntu/smart_city_ws/src/hospital_node/test/test_integration.py --junit-xml=/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_test_integration.py.xunit.xml --package-name=hospital_node
+
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-12-11-23-15-14-693559-73e4f6fa7eac-40304
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [registry_stub-1]: process started with pid [40315]
+[INFO] [hospital_monitor-2]: process started with pid [40316]
+[registry_stub-1] [WARN] [1797030915.163266209] [registry_stub]: registry_stub running - development only. Stop it before starting dashboard_node.
+[hospital_monitor-2] [INFO] [1797030915.172492409] [hospital_monitor]: hospital_monitor initialised (student 19, 1.0 Hz)
+test_fire_alert (hospital_node.TestHospital.test_fire_alert)
+Check whether pose messages published ... [registry_stub-1] [INFO] [1797030917.186593609] [registry_stub]: REGISTER  hospital_monitor         student 19  pubs=1 subs=1
+[hospital_monitor-2] [INFO] [1797030917.187358109] [hospital_monitor]: Registered with dashboard: registered by registry_stub (development stub)
+[registry_stub-1] [INFO] [1797030920.163789009] [registry_stub]: 
+[registry_stub-1]   node                      registered  heartbeat  status
+[registry_stub-1]   hospital_monitor          yes         alive      DEGRADED
+[registry_stub-1] [INFO] [1797030925.163504693] [registry_stub]: 
+[registry_stub-1]   node                      registered  heartbeat  status
+[registry_stub-1]   hospital_monitor          yes         alive      DEGRADED
+[hospital_monitor-2] [INFO] [1797030926.173068189] [hospital_monitor]: Emergency Event of type TYPE_FIRE : 50 Patient(s) created
+ok
+test_logs_spawning (hospital_node.TestHospital.test_logs_spawning)
+Check whether logging properly ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 10.919s
+
+OK
+[INFO] [hospital_monitor-2]: sending signal 'SIGINT' to process[hospital_monitor-2]
+[INFO] [registry_stub-1]: sending signal 'SIGINT' to process[registry_stub-1]
+[hospital_monitor-2] [INFO] [1797030926.218086289] [rclcpp]: signal_handler(signum=2)
+[registry_stub-1] [INFO] [1797030926.219040289] [rclcpp]: signal_handler(signum=2)
+[INFO] [registry_stub-1]: process has finished cleanly [pid 40315]
+[INFO] [hospital_monitor-2]: process has finished cleanly [pid 40316]
+test_exit_codes (hospital_node.TestHospitalShutdown.test_exit_codes)
+Check if the processes exited normally. ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+
+-- run_test.py: return code 0
+-- run_test.py: verify result file '/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_test_integration.py.xunit.xml'

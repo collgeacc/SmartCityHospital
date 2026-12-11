@@ -1,0 +1,20 @@
+// generated from rosidl_adapter/resource/srv.idl.em
+// with input from smart_city_interfaces/srv/SetStrategy.srv
+// generated code does not contain a copyright notice
+
+
+module smart_city_interfaces {
+  module srv {
+    @verbatim (language="comment", text=
+      "SetStrategy.srv" "\n"
+      "Used by: Strategy nodes (3, 7, 9, 12, 15); optional for others")
+    struct SetStrategy_Request {
+      string strategy_name;
+    };
+    struct SetStrategy_Response {
+      boolean success;
+
+      string active_strategy;
+    };
+  };
+};

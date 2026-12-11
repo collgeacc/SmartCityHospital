@@ -1,0 +1,40 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from smart_city_interfaces/msg/EnergyDemand.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+
+module smart_city_interfaces {
+  module msg {
+    module EnergyDemand_Constants {
+      const string TREND_FALLING = "FALLING";
+      const string TREND_STABLE = "STABLE";
+      const string TREND_RISING = "RISING";
+      const string TREND_PEAK = "PEAK";
+    };
+    @verbatim (language="comment", text=
+      "EnergyDemand.msg" "\n"
+      "Owner: Student 9 - Energy Demand Predictor  |  topic: /energy/demand" "\n"
+      "Part of smart_city_interfaces - frozen at the end of Week 1." "\n"
+      "Changes after the freeze need a reviewed pull request (see CONTRIBUTING.md).")
+    struct EnergyDemand {
+      @verbatim (language="comment", text=
+        "Time at which the data was produced (use node->now()).")
+      builtin_interfaces::msg::Time stamp;
+
+      double current_demand_kw;
+
+      double predicted_demand_kw;
+
+      uint32 horizon_min;
+
+      @verbatim (language="comment", text=
+        "one of the TREND_* constants")
+      string trend;
+
+      @verbatim (language="comment", text=
+        "name of the active forecast strategy")
+      string strategy;
+    };
+  };
+};

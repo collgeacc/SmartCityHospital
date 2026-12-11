@@ -1,0 +1,12 @@
+# Parameters for occupancy_manager - Student 13: Building Occupancy Manager
+# Package: occupancy_node   Group launch file: buildings.launch.py
+# Publishes:  /buildings/occupancy
+# Subscribes: /security/status, /fire/status, /events/current
+#
+# Loaded automatically by the group and master launch files.
+# Owner: Student 13. TODO(student): add every threshold, rate and model
+# constant used by your node (Part A, Section A5).
+/**:
+  ros__parameters:
+    student_id: 13
+    publish_rate_hz: 1.0

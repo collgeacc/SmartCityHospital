@@ -1,0 +1,12 @@
+# Parameters for energy_predictor - Student 9: Energy Demand Predictor
+# Package: energy_node   Group launch file: utilities.launch.py
+# Publishes:  /energy/demand
+# Subscribes: /weather/data, /buildings/occupancy (optional), /charging/load (optional), /buildings/hvac_status, /events/current
+#
+# Loaded automatically by the group and master launch files.
+# Owner: Student 9. TODO(student): add every threshold, rate and model
+# constant used by your node (Part A, Section A5).
+/**:
+  ros__parameters:
+    student_id: 9
+    publish_rate_hz: 1.0

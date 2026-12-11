@@ -1,0 +1,5 @@
+source;share/transport_node/local_setup.bash
+source;share/transport_node/local_setup.dsv
+source;share/transport_node/local_setup.fish
+source;share/transport_node/local_setup.sh
+source;share/transport_node/local_setup.zsh

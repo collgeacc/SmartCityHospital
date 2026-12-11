@@ -1,0 +1,5 @@
+source;share/hospital_node/local_setup.bash
+source;share/hospital_node/local_setup.dsv
+source;share/hospital_node/local_setup.fish
+source;share/hospital_node/local_setup.sh
+source;share/hospital_node/local_setup.zsh

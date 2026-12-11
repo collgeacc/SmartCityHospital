@@ -1,0 +1,41 @@
+Start testing: Dec 05 15:36 UTC
+----------------------------------------------------------
+1/1 Testing: test_example_source
+1/1 Test: test_example_source
+Command: "/usr/bin/python3" "-u" "/opt/ros/lyrical/share/ament_cmake_test/cmake/run_test.py" "/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_example_source.gtest.xml" "--package-name" "hospital_node" "--output-file" "/home/ubuntu/smart_city_ws/build/hospital_node/ament_cmake_gtest/test_example_source.txt" "--command" "/home/ubuntu/smart_city_ws/build/hospital_node/test_example_source" "--gtest_output=xml:/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_example_source.gtest.xml"
+Directory: /home/ubuntu/smart_city_ws/build/hospital_node
+"test_example_source" start time: Dec 05 15:36 UTC
+Output:
+----------------------------------------------------------
+-- run_test.py: invoking following command in '/home/ubuntu/smart_city_ws/build/hospital_node':
+ - /home/ubuntu/smart_city_ws/build/hospital_node/test_example_source --gtest_output=xml:/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_example_source.gtest.xml
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from ExampleSource
+[ RUN      ] ExampleSource.ConstantSourceIsConstant
+[       OK ] ExampleSource.ConstantSourceIsConstant (0 ms)
+[ RUN      ] ExampleSource.SineSourcePeaksAtQuarterPeriod
+[       OK ] ExampleSource.SineSourcePeaksAtQuarterPeriod (0 ms)
+[ RUN      ] ExampleSource.PolymorphicCallsThroughBasePointer
+[       OK ] ExampleSource.PolymorphicCallsThroughBasePointer (0 ms)
+[----------] 3 tests from ExampleSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 3 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_example_source.gtest.xml'
+-- run_test.py: verify result file '/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_example_source.gtest.xml'
+<end of output>
+Test time =   1.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_example_source" end time: Dec 05 15:36 UTC
+"test_example_source" time elapsed: 00:00:01
+----------------------------------------------------------
+
+End testing: Dec 05 15:36 UTC
+
+gtest =   1.04 sec*proc
+

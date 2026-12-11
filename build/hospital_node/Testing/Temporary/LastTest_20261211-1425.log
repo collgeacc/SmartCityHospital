@@ -1,0 +1,71 @@
+Start testing: Dec 11 14:25 UTC
+----------------------------------------------------------
+1/2 Testing: test_hospital_source
+1/2 Test: test_hospital_source
+Command: "/usr/bin/python3" "-u" "/opt/ros/lyrical/share/ament_cmake_test/cmake/run_test.py" "/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml" "--package-name" "hospital_node" "--output-file" "/home/ubuntu/smart_city_ws/build/hospital_node/ament_cmake_gtest/test_hospital_source.txt" "--command" "/home/ubuntu/smart_city_ws/build/hospital_node/test_hospital_source" "--gtest_output=xml:/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml"
+Directory: /home/ubuntu/smart_city_ws/build/hospital_node
+"test_hospital_source" start time: Dec 11 14:25 UTC
+Output:
+----------------------------------------------------------
+-- run_test.py: invoking following command in '/home/ubuntu/smart_city_ws/build/hospital_node':
+ - /home/ubuntu/smart_city_ws/build/hospital_node/test_hospital_source --gtest_output=xml:/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from HospitalSource
+[ RUN      ] HospitalSource.EmergencyPatient
+[       OK ] HospitalSource.EmergencyPatient (0 ms)
+[ RUN      ] HospitalSource.CardiacPatient
+[       OK ] HospitalSource.CardiacPatient (0 ms)
+[ RUN      ] HospitalSource.GeneralPatient
+[       OK ] HospitalSource.GeneralPatient (0 ms)
+[----------] 3 tests from HospitalSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 3 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml'
+-- run_test.py: verify result file '/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_hospital_source.gtest.xml'
+<end of output>
+Test time =   0.60 sec
+----------------------------------------------------------
+Test Passed.
+"test_hospital_source" end time: Dec 11 14:25 UTC
+"test_hospital_source" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: test_test_integration.py
+2/2 Test: test_test_integration.py
+Command: "/usr/bin/python3" "-u" "/opt/ros/lyrical/share/ament_cmake_ros/cmake/run_test_isolated.py" "/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_test_integration.py.xunit.xml" "--package-name" "hospital_node" "--output-file" "/home/ubuntu/smart_city_ws/build/hospital_node/launch_test/test_test_integration.py.txt" "--env" "PYTHONDONTWRITEBYTECODE=1" "--command" "/usr/bin/python3" "-m" "launch_testing.launch_test" "/home/ubuntu/smart_city_ws/src/hospital_node/test/test_integration.py" "--junit-xml=/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_test_integration.py.xunit.xml" "--package-name=hospital_node"
+Directory: /home/ubuntu/smart_city_ws/build/hospital_node
+"test_test_integration.py" start time: Dec 11 14:25 UTC
+Output:
+----------------------------------------------------------
+-- run_test.py: extra environment variables:
+ - PYTHONDONTWRITEBYTECODE=1
+-- run_test.py: invoking following command in '/home/ubuntu/smart_city_ws/build/hospital_node':
+ - /opt/ros/lyrical/lib/rmw_test_fixture_implementation/run_rmw_isolated /usr/bin/python3 -m launch_testing.launch_test /home/ubuntu/smart_city_ws/src/hospital_node/test/test_integration.py --junit-xml=/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_test_integration.py.xunit.xml --package-name=hospital_node
+usage: python3 -m launch_testing.launch_test [-h]
+                                             [--package-name PACKAGE_NAME]
+                                             [-v] [-s] [--junit-xml XMLPATH]
+                                             launch_test_file
+                                             [launch_arguments ...]
+python3 -m launch_testing.launch_test: error: No module named 'turtlesim'
+-- run_test.py: return code 2
+-- run_test.py: generate result file '/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_test_integration.py.xunit.xml' with failed test
+-- run_test.py: verify result file '/home/ubuntu/smart_city_ws/build/hospital_node/test_results/hospital_node/test_test_integration.py.xunit.xml'
+<end of output>
+Test time =   2.46 sec
+----------------------------------------------------------
+Test Failed.
+"test_test_integration.py" end time: Dec 11 14:25 UTC
+"test_test_integration.py" time elapsed: 00:00:02
+----------------------------------------------------------
+
+End testing: Dec 11 14:25 UTC
+
+gtest =   0.60 sec*proc
+
+launch_test =   2.46 sec*proc
+

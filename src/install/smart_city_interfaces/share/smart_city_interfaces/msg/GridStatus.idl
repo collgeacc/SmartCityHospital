@@ -1,0 +1,45 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from smart_city_interfaces/msg/GridStatus.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+
+module smart_city_interfaces {
+  module msg {
+    module GridStatus_Constants {
+      const string MODE_NORMAL = "NORMAL";
+      const string MODE_STRESSED = "STRESSED";
+      const string MODE_LOAD_SHEDDING = "LOAD_SHEDDING";
+    };
+    @verbatim (language="comment", text=
+      "GridStatus.msg" "\n"
+      "Owner: Student 10 - Power Distribution Manager  |  topic: /energy/grid_status" "\n"
+      "Part of smart_city_interfaces - frozen at the end of Week 1." "\n"
+      "Changes after the freeze need a reviewed pull request (see CONTRIBUTING.md).")
+    struct GridStatus {
+      @verbatim (language="comment", text=
+        "Time at which the data was produced (use node->now()).")
+      builtin_interfaces::msg::Time stamp;
+
+      @verbatim (language="comment", text=
+        "kW")
+      double capacity;
+
+      @verbatim (language="comment", text=
+        "kW")
+      double utilization;
+
+      @verbatim (language="comment", text=
+        "utilization > capacity (subscribers should key on this field)")
+      boolean overload;
+
+      @verbatim (language="comment", text=
+        "one of the MODE_* constants")
+      string mode;
+
+      @verbatim (language="comment", text=
+        "0-3")
+      uint8 shed_level;
+    };
+  };
+};

@@ -1,0 +1,5 @@
+source;share/scenario_publishers/local_setup.bash
+source;share/scenario_publishers/local_setup.dsv
+source;share/scenario_publishers/local_setup.fish
+source;share/scenario_publishers/local_setup.sh
+source;share/scenario_publishers/local_setup.zsh

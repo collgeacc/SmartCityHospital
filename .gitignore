@@ -1,6 +1,4 @@
 # colcon workspace output (if the workspace root is the repository root)
-build/
-install/
 log/
 # Python
 __pycache__/

@@ -1,0 +1,43 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from smart_city_interfaces/msg/TrafficLightState.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+
+module smart_city_interfaces {
+  module msg {
+    module TrafficLightState_Constants {
+      const string STATE_RED = "RED";
+      const string STATE_AMBER = "AMBER";
+      const string STATE_GREEN = "GREEN";
+      const string MODE_NORMAL = "NORMAL";
+      const string MODE_EMERGENCY = "EMERGENCY";
+      const string MODE_MANUAL = "MANUAL";
+      const string MODE_FLASHING = "FLASHING";
+    };
+    @verbatim (language="comment", text=
+      "TrafficLightState.msg" "\n"
+      "Owner: Student 6 - Traffic Light Controller  |  topic: /traffic/lights" "\n"
+      "Part of smart_city_interfaces - frozen at the end of Week 1." "\n"
+      "Changes after the freeze need a reviewed pull request (see CONTRIBUTING.md).")
+    struct TrafficLightState {
+      @verbatim (language="comment", text=
+        "Time at which the data was produced (use node->now()).")
+      builtin_interfaces::msg::Time stamp;
+
+      string intersection_id;
+
+      @verbatim (language="comment", text=
+        "one of the STATE_* constants")
+      string state;
+
+      @verbatim (language="comment", text=
+        "one of the MODE_* constants")
+      string mode;
+
+      double green_duration_s;
+
+      boolean emergency_priority;
+    };
+  };
+};
